@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="es"><head>
+<meta http-equiv="content-type" content="text/html; charset=UTF-8">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#00432a">
+<meta name="description" content="Inscríbase a la evaluación de idiomas originarios, consulte si su certificado está listo y verifique la autenticidad de certificados del IPELC.">
+<title>IPELC | Sistema de Certificación</title>
+<link rel="icon" type="image/png" href="https://siscert.ipelc.gob.bo/images/ipelc-favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com/">
+<link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin="">
+<link href="IPELC%20_%20Sistema%20de%20Certificaci%C3%B3n_files/css2_kp6x.css" rel="stylesheet">
+
+<style>
+:root{--rojo:#D52B1E;--amarillo:#F9E300;--verde:#007A3D;--verde-osc:#005c2d;--prof:#00432a;--noche:#002a1b;--barro:#9c5a2c;
+  --tinta:#13302a;--texto:#22332e;--suave:#52625d;--linea:#dfe6e2;--curva:cubic-bezier(.2,.8,.2,1);--g:clamp(16px,4vw,32px)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:90px;-webkit-text-size-adjust:100%}
+body{margin:0;font:400 17px/1.55 Poppins,"Segoe UI",system-ui,sans-serif;color:var(--texto);background:#fff;overflow-x:hidden}
+img{max-width:100%}h1,h2,h3,p{margin:0}h1,h2{text-wrap:balance}
+.w{max-width:1180px;margin:0 auto;padding-left:max(var(--g),env(safe-area-inset-left));padding-right:max(var(--g),env(safe-area-inset-right))}
+.saltar{position:absolute;left:12px;top:-70px;z-index:100;background:var(--amarillo);color:var(--tinta);padding:10px 16px;border-radius:10px;font-weight:600}
+.saltar:focus{top:12px}
+:focus-visible{outline:3px solid #f2b705;outline-offset:3px}
+svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+/* Cabecera */
+.franja{height:6px;background:linear-gradient(90deg,var(--rojo) 33.33%,var(--amarillo) 33.33% 66.66%,var(--verde) 66.66%)}
+.cab{position:sticky;top:0;z-index:40;background:#fff;border-bottom:1px solid var(--linea);transition:box-shadow .3s}
+.cab.baja{box-shadow:0 10px 30px rgba(10,40,30,.12)}
+.cab .w{display:flex;align-items:center;gap:14px;padding-top:9px;padding-bottom:9px}
+.cab img{height:54px;width:auto}
+.cab p{font-size:14px;line-height:1.25;color:var(--suave)}.cab p b{display:block;color:var(--prof);font-size:15px}
+.cab nav{margin-left:auto;display:flex;gap:2px}
+.cab nav a{color:var(--tinta);text-decoration:none;font-weight:500;font-size:15px;padding:10px 14px;border-radius:99px;white-space:nowrap;transition:background .2s}
+.cab nav a:hover{background:#e9f3ed}
+
+/* Portada */
+.hero{position:relative;overflow:hidden;color:#fff;background:linear-gradient(165deg,#0a8a48,var(--prof) 65%,var(--noche))}
+.portada{display:grid;grid-template-columns:minmax(var(--g),1fr) minmax(0,598px) 48px minmax(0,470px) minmax(var(--g),1fr);grid-template-rows:auto 1fr auto}
+.hero{grid-area:1/1/3/-1}
+.intro{grid-area:1/2;position:relative;z-index:2;color:#fff;padding-top:76px}
+.escena{grid-area:1/4/3/5;z-index:2;margin:50px 0 164px}
+.intro h1{font-size:clamp(33px,5.2vw,58px);line-height:1.06;font-weight:800;letter-spacing:-.02em}
+.intro .lead{margin-top:16px;font-size:clamp(17px,1.7vw,20px);max-width:32em;color:#e4f3ea}
+.sierra{position:absolute;inset:auto 0 0;height:clamp(190px,25vw,320px);width:100%;display:block}
+.verif{grid-area:2/2;position:relative;z-index:2;align-self:start;margin:30px 0 190px;background:#fff;color:var(--tinta);border-radius:20px;padding:22px;box-shadow:0 24px 50px rgba(0,25,15,.35);max-width:600px}
+.verif label{display:block;font-weight:700;font-size:18px;line-height:1.3;margin-bottom:12px}
+.fila{display:flex;gap:10px}
+.campo{width:100%;min-height:56px;font:600 19px/1.2 Poppins,system-ui,sans-serif;letter-spacing:.04em;padding:12px 16px;border:2px solid #8fa39a;border-radius:13px;background:#fff;color:var(--tinta);transition:border-color .2s,box-shadow .2s}
+.campo::placeholder{color:#63736d;font-weight:400;letter-spacing:0;font-size:17px}
+.campo:focus{outline:0;border-color:var(--verde);box-shadow:0 0 0 5px rgba(0,122,61,.18)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:56px;padding:12px 26px;border:0;border-radius:13px;background:var(--verde);color:#fff;font:600 17px/1.2 Poppins,system-ui,sans-serif;cursor:pointer;white-space:nowrap;transition:background .2s,transform .2s}
+.btn:hover{background:var(--verde-osc);transform:translateY(-2px)}.btn:active{transform:none}
+.ayuda{display:flex;justify-content:space-between;gap:12px;font-size:14.5px;color:var(--suave);margin-top:10px}
+.ayuda b{color:var(--verde);font-variant-numeric:tabular-nums;white-space:nowrap}
+.error{color:#a82018;font-size:15px;font-weight:500;margin-top:10px}.error:empty{display:none}
+
+/* Certificado ilustrado */
+.escena{position:relative;display:grid;place-items:center}
+.cert{width:min(78%,330px);height:auto;transform:rotate(4deg);filter:drop-shadow(0 24px 28px rgba(0,20,12,.4))}
+.marca-cod{fill:var(--amarillo);opacity:0;transition:opacity .3s;animation:llama 7s 1.5s infinite}
+.enfoca .marca-cod{animation:none;opacity:1}
+.globo{position:absolute;padding:9px 17px;border-radius:20px;font-weight:700;font-size:18px;line-height:1.25;animation:flota 6s ease-in-out infinite;box-shadow:0 10px 22px rgba(0,20,12,.28)}
+.globo small{display:block;font-weight:500;font-size:13px}
+.globo::after{content:"";position:absolute;bottom:-9px;width:20px;height:18px;background:inherit;clip-path:polygon(0 0,100% 0,20% 100%)}
+.g1{top:4%;left:-3%;background:var(--amarillo);color:var(--tinta)}.g1::after{right:24px}
+.g2{top:33%;right:-5%;background:var(--rojo);color:#fff;animation-delay:-2s}.g2::after{left:24px;transform:scaleX(-1)}
+.g3{bottom:-3%;right:4%;background:#fff;color:var(--prof);animation-delay:-4s}.g3::after{left:24px;transform:scaleX(-1)}
+
+/* Tramites */
+.tramites{grid-area:3/2/4/5;position:relative;z-index:5;margin-top:-104px}
+.tramites ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
+.t{height:100%;width:100%;display:grid;grid-template-rows:auto auto 1fr auto;justify-items:start;text-align:left;gap:8px;padding:26px;border:0;border-radius:20px;background:#fff;color:var(--texto);font:inherit;text-decoration:none;cursor:pointer;box-shadow:0 2px 4px rgba(10,40,30,.08),0 18px 40px rgba(10,40,30,.14);transition:transform .3s var(--curva),box-shadow .3s}
+.t:hover{transform:translateY(-6px);box-shadow:0 26px 54px rgba(10,40,30,.22)}
+.t .ico{width:58px;height:58px;border-radius:16px;display:grid;place-items:center;margin-bottom:6px;background:var(--c);color:#fff;transition:transform .3s var(--curva)}
+.t:hover .ico{transform:rotate(-6deg) scale(1.07)}
+.t .ico svg{width:30px;height:30px}
+.t strong{font-size:20px;line-height:1.25;color:var(--tinta)}
+.t .d{font-size:16px;color:var(--suave)}
+.t .ir{display:inline-flex;align-items:center;gap:8px;font-weight:600;color:var(--verde-osc);margin-top:8px}
+.t .ir svg{width:20px;height:20px;transition:transform .3s}.t:hover .ir svg{transform:translateX(5px)}
+.t.pausa .ir{background:var(--amarillo);color:var(--tinta);border-radius:99px;padding:5px 14px;font-size:15px}
+
+section.s{padding-top:84px}
+.s h2,.idiomas h2{font-size:clamp(27px,3.6vw,40px);line-height:1.12;font-weight:800;letter-spacing:-.015em;color:var(--prof)}
+.sub{margin-top:10px;max-width:38em;color:var(--suave)}
+
+/* Pasos */
+.pasos{list-style:none;margin:36px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:26px;counter-reset:p}
+.pasos li{counter-increment:p;position:relative;padding-top:66px}
+.pasos li::before{content:counter(p);position:absolute;z-index:1;top:0;left:0;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:var(--verde);color:#fff;font-weight:700;font-size:20px}
+.pasos li:not(:last-child)::after{content:"";position:absolute;top:21px;left:60px;right:-14px;height:6px;border-radius:3px;background:repeating-linear-gradient(90deg,var(--rojo) 0 14px,var(--amarillo) 14px 28px,var(--verde) 28px 42px)}
+.pasos b{display:block;font-size:18px;line-height:1.3;color:var(--tinta);margin-bottom:4px}
+.pasos span{font-size:16px;color:var(--suave)}
+
+/* Idiomas */
+.idiomas{margin-top:88px;background:var(--rojo);color:#fff;padding:64px 0 72px}
+.idiomas h2,.idiomas .sub{color:#fff}
+.idiomas ul{list-style:none;margin:28px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:10px}
+.idiomas li{padding:8px 17px;border-radius:99px;background:#a91e14;font-weight:500;font-size:16px;transition:background .25s,color .25s,transform .25s}
+.idiomas li:hover,.idiomas li.on{background:var(--amarillo);color:var(--tinta);transform:translateY(-3px)}
+.telar{height:22px;background:repeating-linear-gradient(90deg,var(--noche) 0 28px,var(--amarillo) 28px 56px,var(--verde-osc) 56px 84px,#fff 84px 92px,var(--barro) 92px 104px,var(--noche) 104px 120px);animation:telar 14s linear infinite}
+
+/* Preguntas */
+.preg{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:48px;align-items:start}
+.preg details{border-bottom:1px solid var(--linea)}
+.preg summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:19px 0;font-weight:600;font-size:18px;line-height:1.35;color:var(--tinta)}
+.preg summary::-webkit-details-marker{display:none}
+.preg summary svg{color:var(--verde);transition:transform .3s}.preg details[open] summary svg{transform:rotate(45deg)}
+.preg details p{padding:0 40px 20px 0;color:var(--suave)}.preg a{color:var(--verde-osc);font-weight:600}
+
+footer{margin-top:88px;background:var(--noche);color:#d3e2da;font-size:15px}
+footer .w{display:flex;align-items:center;gap:20px;padding-top:34px;padding-bottom:calc(34px + env(safe-area-inset-bottom))}
+footer .sello{flex:none;width:76px;height:76px;border-radius:50%;background:#fff;display:grid;place-items:center}footer .sello img{width:66px}
+footer b{display:block;color:#fff;font-size:16px}
+
+/* Reimpresion */
+dialog{border:0;border-radius:22px;padding:0;width:min(480px,calc(100vw - 32px));color:var(--texto);box-shadow:0 30px 80px rgba(0,20,12,.5)}
+dialog[open]{animation:entra .35s var(--curva)}dialog::backdrop{background:rgba(0,30,19,.72)}
+dialog .in{padding:26px}dialog h2{font-size:24px;line-height:1.2;color:var(--prof);padding-right:44px}
+dialog p{margin:8px 0 18px;color:var(--suave);font-size:16px}
+dialog label{display:block;font-weight:600;margin-bottom:8px;color:var(--tinta)}dialog .btn{width:100%;margin-top:16px}
+.cerrar{position:absolute;top:22px;right:16px;width:44px;height:44px;border:0;border-radius:50%;background:#edf3ef;color:var(--tinta);display:grid;place-items:center;cursor:pointer}
+.aviso{border-radius:12px;padding:12px 15px;margin-bottom:16px;font-size:15.5px;background:#fdecea;color:#8c1a12}.aviso.ok{background:#eaf7ee;color:#0b5a2b}
+.fijo{overflow:hidden}
+
+@keyframes flota{50%{transform:translateY(-12px)}}
+@keyframes entra{from{opacity:0;transform:translateY(24px)}}
+@keyframes late{50%{opacity:.35}}
+@keyframes llama{0%,70%,100%{opacity:0}78%,92%{opacity:1}}
+
+@media(max-width:900px){
+  .portada{grid-template-columns:var(--g) minmax(0,1fr) var(--g);grid-template-rows:repeat(4,auto)}
+  .hero{grid-area:1/1/2/-1}.intro{grid-area:1/2;padding:34px 0 122px}.sierra{height:128px}
+  .tramites{grid-area:2/2;margin-top:-88px}
+  .verif{grid-area:3/2;margin:28px 0 0;max-width:none;border-radius:20px 20px 0 0;background:#e6f2eb;box-shadow:none}
+  .escena{grid-area:4/2;margin:0;height:176px;overflow:hidden;place-items:start center;border-radius:0 0 20px 20px;background:#e6f2eb;padding-top:14px}
+  .cert{width:250px;transform:none;filter:drop-shadow(0 6px 14px rgba(0,40,24,.25))}.globo{display:none}
+  .marca-cod{opacity:1;animation:late 2.4s ease-in-out infinite}.enfoca .marca-cod{animation:none}.tramites ul{grid-template-columns:minmax(0,1fr);gap:12px}
+  .t{grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto auto auto;column-gap:18px;row-gap:3px;padding:20px}
+  .t .ico{grid-row:1/4;margin:0}.t .ir{margin-top:6px}
+  .pasos{grid-template-columns:minmax(0,1fr);gap:0}
+  .pasos li{padding:0 0 28px 68px;min-height:78px}
+  .pasos li:not(:last-child)::after{top:54px;bottom:6px;left:21px;right:auto;width:6px;height:auto;background:repeating-linear-gradient(var(--rojo) 0 14px,var(--amarillo) 14px 28px,var(--verde) 28px 42px)}
+  .preg{grid-template-columns:minmax(0,1fr);gap:18px}section.s{padding-top:60px}.idiomas,footer{margin-top:60px}
+  .cab nav{display:none}
+}
+@media(max-width:520px){
+  .cab img{height:46px}.cab p{font-size:13px}.cab p b{font-size:14px}
+  .fila{flex-direction:column}.verif{padding:18px}
+  .t{column-gap:15px;padding:16px}.t .ico{width:50px;height:50px;border-radius:14px}.t .ico svg{width:26px;height:26px}.t strong{font-size:18px}.t .d{font-size:15px;line-height:1.45}
+  .t.pausa .ir{font-size:14px;padding:4px 12px;white-space:nowrap}.idiomas{padding:46px 0 52px}
+  .idiomas ul{gap:7px}.idiomas li{font-size:14px;padding:5px 11px}footer .w{flex-direction:column;text-align:center}
+}
+@media(max-width:380px){.cab .w{gap:9px}.cab img{height:40px}.cab p{font-size:12px}.cab p b{font-size:13.5px}}
+
+/* ===== USI 22/12/2026: identidad boliviana ===== */
+.hero{background:linear-gradient(180deg,#00331f 0,#00532f 38%,#0a8a48 74%,#0a6236 100%)}
+.mundo{position:absolute;inset:0;overflow:hidden}
+.chakanas{position:absolute;inset:0;opacity:.06;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='84' height='84'%3E%3Cpath d='M36 18h12v6h6v6h6v12h-6v6h-6v6H36v-6h-6v-6h-6V30h6v-6h6z' fill='none' stroke='%23fff' stroke-width='4'/%3E%3C/svg%3E")}
+.mundo::after{content:"";position:absolute;left:0;right:0;bottom:0;height:92px;background:#00432a}
+.paisaje{position:absolute;left:0;bottom:88px;width:100%;height:clamp(300px,32vw,600px)}
+.condor{position:absolute;left:0;top:9%;width:76px;fill:#001c11;opacity:.7;animation:vuela 46s linear infinite}
+.condor.dos{top:20%;width:46px;opacity:.5;animation-duration:64s;animation-delay:-30s}
+.balsa{animation:boga 9s ease-in-out infinite}.olas{animation:boga 5s ease-in-out infinite}
+.mece{transform-box:fill-box;transform-origin:50% 100%;animation:mece 7s ease-in-out infinite}.m2{animation-duration:9s}.m3{animation-duration:8s;animation-delay:-3s}
+.inti{position:absolute;left:50%;top:43%;width:570px;max-width:none;transform:translate(-50%,-50%)}
+.inti-rayos{transform-origin:0 0;animation:rueda 120s linear infinite}
+.portada{overflow-x:clip}
+.gente{display:block;width:100%;height:auto;overflow:visible}
+.habla{transform-box:fill-box;transform-origin:50% 100%;animation:mece 6s ease-in-out infinite}.h2{animation-delay:-2s}.h3{animation-delay:-4s}
+.idiomas .gente{display:none}
+.telar{position:relative;overflow:hidden;height:42px;background:var(--noche);animation:none}
+.telar::before{content:"";position:absolute;inset:0 0 0 -104px;background:url(/images/tejido.svg) 0 0/104px 100% repeat-x;animation:telar 14s linear infinite}
+.telar.pie{margin-top:88px}.telar.pie+footer{margin-top:0}
+.pasos li::before{width:52px;height:52px;border-radius:0;background:var(--rojo);clip-path:polygon(35% 0,65% 0,65% 15%,85% 15%,85% 35%,100% 35%,100% 65%,85% 65%,85% 85%,65% 85%,65% 100%,35% 100%,35% 85%,15% 85%,15% 65%,0 65%,0 35%,15% 35%,15% 15%,35% 15%)}
+.idiomas ul{display:grid;grid-template-columns:repeat(auto-fill,minmax(116px,1fr));gap:24px 12px;margin-top:36px}
+.idiomas li,.idiomas li:hover,.idiomas li.on{padding:0;background:none;color:#fff;border-radius:0;transform:none}
+.idiomas li{display:flex;flex-direction:column;align-items:center;gap:9px;text-align:center;font-size:15px;line-height:1.25}
+.idiomas li:hover,.idiomas li.on{color:var(--amarillo)}
+.disco{width:96px;height:96px;border-radius:50%;background:#fff;display:grid;place-items:center;transition:transform .35s var(--curva),box-shadow .35s}
+.disco img{width:82px;height:82px;object-fit:contain}.disco svg{width:62px;height:62px}
+.idiomas li:hover .disco,.idiomas li.on .disco{transform:translateY(-4px) scale(1.07);box-shadow:0 0 0 5px var(--amarillo)}
+@media(min-width:901px){
+  .illimani{transform:translate(500px,-6px)}
+  .escena{margin:34px 0 104px;display:block;height:auto;min-height:480px}
+  .cert{position:absolute;left:50%;top:0;width:292px;margin-left:-146px}
+  .escena .gente{position:absolute;left:-4%;bottom:0;width:108%}
+  .g1{top:29%;left:-9%}.g2{top:31%;right:-9%}.g3{top:39%;bottom:auto;left:50%;right:auto;translate:-50% 0}
+  .g3::after{left:50%;margin-left:-10px}
+}
+@media(max-width:900px){
+  .paisaje{bottom:74px;height:210px}.mundo::after{height:78px}.intro{padding-bottom:196px}
+  .illimani{transform-origin:720px 390px;transform:scale(.6)}
+  .inti,.escena .gente{display:none}
+  .idiomas .gente{display:block;width:min(100%,430px);margin:26px auto 0;padding:0 14px;border-radius:0 0 24px 24px;background:linear-gradient(transparent 30%,#00532f 30%);overflow:hidden}
+  .telar.pie{margin-top:60px}
+  .pasos li:not(:last-child)::after{top:58px;left:23px}
+}
+@media(max-width:520px){
+  .telar{height:32px}.telar::before{left:-80px;background-size:80px 100%;animation-name:telar-m}
+  .idiomas ul{grid-template-columns:repeat(4,minmax(0,1fr));gap:18px 6px}.idiomas li{font-size:12.5px;padding:0;overflow-wrap:anywhere}
+  .disco{width:68px;height:68px}.disco img{width:58px;height:58px}.disco svg{width:44px;height:44px}
+}
+@media(min-width:521px) and (max-width:900px){.illimani{transform:scale(.4)}}
+@supports(width:1cqw){@media(min-width:901px){.escena{container-type:inline-size}.g1{top:auto;bottom:64cqw}.g2{top:auto;bottom:62cqw}.g3{top:auto;bottom:53cqw}}}
+@media(min-width:901px) and (max-width:1240px){.g1{left:0}.g2{right:0}}
+@media(max-width:350px){.idiomas ul{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@keyframes telar-m{to{transform:translateX(80px)}}
+@keyframes telar{to{transform:translateX(104px)}}
+@keyframes rueda{to{transform:rotate(360deg)}}
+@keyframes vuela{from{transform:translate3d(-100px,0,0)}50%{transform:translate3d(50vw,-26px,0)}to{transform:translate3d(105vw,12px,0)}}
+@keyframes boga{0%,100%{transform:translate(-14px,0)}25%,75%{transform:translate(0,3px)}50%{transform:translate(16px,0)}}
+@keyframes mece{0%,100%{transform:rotate(-1.1deg)}50%{transform:rotate(1.2deg)}}
+@media(hover:none){.t:hover{transform:none}.t:active{transform:scale(.98)}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+
+</head>
+<body>
+<a class="saltar" href="#tramites">Ir a los trámites</a>
+
+<header class="cab" id="cab">
+  <div class="franja"></div>
+  <div class="w">
+    <img src="IPELC%20_%20Sistema%20de%20Certificaci%C3%B3n_files/estado-logo_kp6x.png" alt="Estado Plurinacional de Bolivia">
+    <img src="IPELC%20_%20Sistema%20de%20Certificaci%C3%B3n_files/ipelc-logo_kp6x.png" alt="IPELC">
+    <p><b>Instituto Plurinacional</b>de Estudio de Lenguas y Culturas</p>
+    <nav aria-label="Secciones"><a href="#tramites">Trámites</a><a href="#pasos">Cómo inscribirse</a><a href="#idiomas">Idiomas</a><a href="#preguntas">Preguntas</a></nav>
+  </div>
+</header>
+
+<main>
+<div class="portada" id="hero">
+<div class="hero" aria-hidden="true">
+  <div class="mundo" aria-hidden="true">
+    <div class="chakanas"></div>
+    <svg class="condor" viewBox="0 0 120 40"><path d="M60 16c-3-1-5 0-6 2-10-10-26-15-54-12 14 3 24 7 32 13-6 1-10 3-12 6 8-2 16-2 24 1l5 4c2 2 4 3 6 3h10c2 0 4-1 6-3l5-4c8-3 16-3 24-1-2-3-6-5-12-6 8-6 18-10 32-13-28-3-44 2-54 12-1-2-3-3-6-2z"></path></svg>
+    <svg class="condor dos" viewBox="0 0 120 40"><path d="M60 16c-3-1-5 0-6 2-10-10-26-15-54-12 14 3 24 7 32 13-6 1-10 3-12 6 8-2 16-2 24 1l5 4c2 2 4 3 6 3h10c2 0 4-1 6-3l5-4c8-3 16-3 24-1-2-3-6-5-12-6 8-6 18-10 32-13-28-3-44 2-54 12-1-2-3-3-6-2z"></path></svg>
+    <svg class="paisaje" viewBox="0 0 1440 480" preserveAspectRatio="xMidYMax slice">
+        <defs>
+            <linearGradient id="p-nieve" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"></stop><stop offset="1" stop-color="#cfe6da"></stop></linearGradient>
+            <linearGradient id="p-roca" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3f8f73"></stop><stop offset="1" stop-color="#127a4a"></stop></linearGradient>
+            <linearGradient id="p-lago" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8ed3cf"></stop><stop offset="1" stop-color="#1b7f8a"></stop></linearGradient>
+            <symbol id="p-llama" viewBox="0 0 96 104">
+                <path d="M12 50c-5-2-8-7-6-13 4 2 7 5 11 5 8-4 20-4 30-4h12c3-8 4-16 4-24 0-3 1-5 2-7l1-7 4 6h3l3-6 1 8c6 1 11 4 11 8 0 3-5 4-10 4-2 12-2 24-6 33-2 5-5 9-8 11v38h-7V68c-8 2-18 2-27 0v34h-7V66c-6-3-10-9-11-16z"></path>
+                <path d="M26 37h27l-2 22H25z" fill="#D52B1E"></path><path d="M31 37h4l-1 22h-4zM44 37h4l-1 22h-4z" fill="#F9E300"></path><path d="M37.500 37h4l-1 22h-4z" fill="#007A3D"></path>
+                <path d="M62 27l12 2-1 5-12-2z" fill="#D52B1E"></path><circle cx="78" cy="11" r="1.500" fill="#13241d"></circle>
+            </symbol>
+            <symbol id="p-palma" viewBox="0 0 160 260">
+                <path d="M76 84c6 60 4 120-4 176h16c4-60 4-120-4-176z" fill="#6b4320"></path>
+                <path d="M78 110l9-2M80 135l9-2M80 160l9-2M80 185l9-2M78 210l10-2M76 235l11-2" stroke="#4a2c13" stroke-width="3"></path>
+                <g fill="#0b6a3b"><path d="M80 86C56 56 24 56 4 84c28-12 50-8 76 2z"></path><path d="M80 86c24-30 56-30 76-2-28-12-50-8-76 2z"></path><path d="M80 86C50 78 22 98 16 132c18-26 38-38 64-46z"></path><path d="M80 86c30-8 58 12 64 46-18-26-38-38-64-46z"></path></g>
+                <g fill="#18a35c"><path d="M80 86C72 48 48 26 20 28c28 10 44 28 60 58z"></path><path d="M80 86c8-38 32-60 60-58-28 10-44 28-60 58z"></path><path d="M80 86C70 54 74 24 88 4c2 28 2 52-8 82z"></path></g>
+                <g fill="#F28C1E"><circle cx="74" cy="92" r="5"></circle><circle cx="84" cy="95" r="5"></circle><circle cx="79" cy="101" r="5"></circle></g>
+            </symbol>
+        </defs>
+        
+        <path fill="#2f9d63" opacity=".55" d="M0 300 90 236l80 34 100-74 90 58 96-44 110 62 96-70 90 52 120-60 90 56 110-48 90 40 128-66 90 58 160-60V480H0Z"></path>
+        
+        <g class="illimani">
+            <path fill="url(#p-roca)" d="M420 380 560 236l44-30 34-60 36-22 26 26 32-50 28-16 34 34 30 34 38-24 32 20 44 74 150 158Z"></path>
+            <path fill="url(#p-nieve)" d="M560 236l44-30 34-60 36-22 26 26 32-50 28-16 34 34 30 34 38-24 32 20 34 60-24 12-22-20-18 30-26-22-22 34-30-30-26 40-28-34-24 26-26-30-26 34-22-20-28 24-20-14z"></path>
+            <path fill="#8fbfa9" opacity=".75" d="m674 124-6 40 18 26-8 44 14-10-2-42-12-24zM760 84l-4 50 22 30-10 52 24-34-2-34-18-22zM862 128l0 36 16 24-4 34 20 8 26 32-34-84z"></path>
+        </g>
+        
+        <path fill="#0f8a4c" d="M0 344c90-44 170-48 260-18s170 26 250 0 170-30 260 2 180 24 260-8 170-34 250-4 120 24 160 14V480H0Z"></path>
+        <g fill="none" stroke="#3fb273" stroke-width="3" opacity=".5"><path d="M1040 336c70-24 140-28 220-6M1020 350c80-24 170-28 262-4M1000 365c90-22 190-26 300-2"></path></g>
+        
+        <path fill="url(#p-lago)" d="M330 392c120-20 250-26 400-22s260 8 360 26v84H330z"></path>
+        <g class="olas" stroke="#e6fbf7" stroke-width="3" stroke-linecap="round" opacity=".6"><path d="M430 404h60M560 392h40M800 402h70M700 424h50M900 420h44M500 430h46"></path></g>
+        <g class="balsa">
+            <path d="M604 342h64l8 50h-64z" fill="#e8c878"></path><path d="M606 354h64M608 366h64M610 378h64M624 342l8 50M646 342l8 50" stroke="#a87830" stroke-width="2"></path><path d="M638 328v78" stroke="#6b4320" stroke-width="4"></path>
+            <path d="M556 372c4 22 26 32 84 32s84-12 92-40c10 40-20 60-90 60-66 0-98-14-86-52z" fill="#d9a441"></path><path d="M582 396l-6 18M612 404l-3 20M642 405v21M672 403l4 20M702 394l8 17" stroke="#8a5a1e" stroke-width="3"></path>
+        </g>
+        
+        <path fill="#0a6236" d="M0 396c130-30 260-20 380 12s230 40 360 34 240-44 360-52 230-14 340-4V480H0Z"></path>
+        <path fill="#00432a" d="M0 440c180-26 360-10 520 8s300 16 440-2 300-32 480-12v46H0Z"></path>
+        
+        <g class="mece"><path d="M250 440c-10-14-20-34-12-56 5-14 8-24 7-40l-30-28 6-5 30 21 2-34h8l2 34 32-25 5 6-32 32c0 16 4 26 9 40 8 22-2 42-12 55z" fill="#8a9a5a"></path><path d="M262 440c8-18 8-40 4-60-2-12-3-20-2-34l4 0c1 14 6 26 10 38 8 22-2 42-10 56z" fill="#66763d"></path>
+            <g fill="#e85a9b"><circle cx="212" cy="304" r="20"></circle><circle cx="240" cy="286" r="24"></circle><circle cx="272" cy="286" r="24"></circle><circle cx="300" cy="302" r="20"></circle><circle cx="256" cy="268" r="20"></circle></g><g fill="#ffa9cd"><circle cx="206" cy="297" r="8"></circle><circle cx="234" cy="276" r="10"></circle><circle cx="266" cy="274" r="9"></circle><circle cx="296" cy="294" r="8"></circle><circle cx="252" cy="294" r="7"></circle></g></g>
+        <use href="#p-palma" class="mece m2" x="-10" y="176" width="170" height="276"></use><use href="#p-palma" class="mece m3" x="92" y="270" width="112" height="182"></use>
+        <use href="#p-palma" class="mece m3" x="392" y="296" width="98" height="160"></use>
+        <g fill="#fffdf6"><use href="#p-llama" x="960" y="336" width="104" height="112"></use></g><g fill="#e2c79a"><use href="#p-llama" x="1056" y="352" width="84" height="91"></use></g><g fill="#fffdf6"><use href="#p-llama" x="1300" y="346" width="92" height="100"></use></g>
+        <g fill="none" stroke="#d9b44a" stroke-width="3" stroke-linecap="round"><path d="M930 452c-2-12-8-18-14-22M930 452c0-14 0-20 2-28M930 452c2-12 8-18 14-20M1180 446c-2-12-8-18-14-22M1180 446c0-14 0-20 2-28M1180 446c2-12 8-18 14-20M1262 446c-2-10-6-14-12-18M1262 446c0-12 2-18 4-24M1262 446c4-10 8-12 14-14"></path></g>
+    </svg>
+</div>
+</div>
+    <div class="intro">
+      <h1>Certifique su idioma originario</h1>
+      <p class="lead">Inscríbase a la evaluación, consulte si su certificado ya está listo o compruebe que un certificado del IPELC es auténtico.</p>
+    </div>
+      <form class="verif" id="verificar" method="GET" novalidate="">
+        <label for="nro">¿Es auténtico un certificado? Verifíquelo aquí</label>
+        <div class="fila">
+          <input class="campo" type="text" id="nro" name="code" inputmode="numeric" autocomplete="off" maxlength="40" placeholder="Código del certificado" aria-describedby="nro-ayuda nro-error" required="">
+          <button class="btn" type="submit"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v6c0 4.5-3 7.6-7 9-4-1.4-7-4.5-7-9V6z"></path><path d="M9 12l2 2 4-4"></path></svg>Verificar</button>
+        </div>
+        <div class="ayuda"><span id="nro-ayuda">El código está en la parte superior derecha del certificado.</span><b id="nro-cuenta" aria-hidden="true"></b></div>
+        <div class="error" id="nro-error" role="alert"></div>
+      </form>
+    <div class="escena" aria-hidden="true">
+      <svg class="inti" viewBox="-300 -300 600 600">
+        <defs><radialGradient id="g-inti"><stop offset="0" stop-color="#FFF6A8"></stop><stop offset=".6" stop-color="#F9E300"></stop><stop offset="1" stop-color="#F28C1E"></stop></radialGradient></defs>
+        <g class="inti-rayos"><path transform="rotate(0)" d="M-17-172 0-292 17-172Z" fill="#F9E300"></path><path transform="rotate(15)" d="M0-172c18-24-18-40 0-64s-6-30 0-34" fill="none" stroke="#F28C1E" stroke-width="13" stroke-linecap="round"></path><path transform="rotate(30)" d="M-17-172 0-292 17-172Z" fill="#F9E300"></path><path transform="rotate(45)" d="M0-172c18-24-18-40 0-64s-6-30 0-34" fill="none" stroke="#F28C1E" stroke-width="13" stroke-linecap="round"></path><path transform="rotate(60)" d="M-17-172 0-292 17-172Z" fill="#F9E300"></path><path transform="rotate(75)" d="M0-172c18-24-18-40 0-64s-6-30 0-34" fill="none" stroke="#F28C1E" stroke-width="13" stroke-linecap="round"></path><path transform="rotate(90)" d="M-17-172 0-292 17-172Z" fill="#F9E300"></path><path transform="rotate(105)" d="M0-172c18-24-18-40 0-64s-6-30 0-34" fill="none" stroke="#F28C1E" stroke-width="13" stroke-linecap="round"></path><path transform="rotate(120)" d="M-17-172 0-292 17-172Z" fill="#F9E300"></path><path transform="rotate(135)" d="M0-172c18-24-18-40 0-64s-6-30 0-34" fill="none" stroke="#F28C1E" stroke-width="13" stroke-linecap="round"></path><path transform="rotate(150)" d="M-17-172 0-292 17-172Z" fill="#F9E300"></path><path transform="rotate(165)" d="M0-172c18-24-18-40 0-64s-6-30 0-34" fill="none" stroke="#F28C1E" stroke-width="13" stroke-linecap="round"></path><path transform="rotate(180)" d="M-17-172 0-292 17-172Z" fill="#F9E300"></path><path transform="rotate(195)" d="M0-172c18-24-18-40 0-64s-6-30 0-34" fill="none" stroke="#F28C1E" stroke-width="13" stroke-linecap="round"></path><path transform="rotate(210)" d="M-17-172 0-292 17-172Z" fill="#F9E300"></path><path transform="rotate(225)" d="M0-172c18-24-18-40 0-64s-6-30 0-34" fill="none" stroke="#F28C1E" stroke-width="13" stroke-linecap="round"></path><path transform="rotate(240)" d="M-17-172 0-292 17-172Z" fill="#F9E300"></path><path transform="rotate(255)" d="M0-172c18-24-18-40 0-64s-6-30 0-34" fill="none" stroke="#F28C1E" stroke-width="13" stroke-linecap="round"></path><path transform="rotate(270)" d="M-17-172 0-292 17-172Z" fill="#F9E300"></path><path transform="rotate(285)" d="M0-172c18-24-18-40 0-64s-6-30 0-34" fill="none" stroke="#F28C1E" stroke-width="13" stroke-linecap="round"></path><path transform="rotate(300)" d="M-17-172 0-292 17-172Z" fill="#F9E300"></path><path transform="rotate(315)" d="M0-172c18-24-18-40 0-64s-6-30 0-34" fill="none" stroke="#F28C1E" stroke-width="13" stroke-linecap="round"></path><path transform="rotate(330)" d="M-17-172 0-292 17-172Z" fill="#F9E300"></path><path transform="rotate(345)" d="M0-172c18-24-18-40 0-64s-6-30 0-34" fill="none" stroke="#F28C1E" stroke-width="13" stroke-linecap="round"></path></g>
+        <circle r="160" fill="url(#g-inti)"></circle><circle r="140" fill="none" stroke="#D52B1E" stroke-width="5" stroke-dasharray="14 10"></circle>
+      </svg>
+      <svg class="cert" viewBox="0 0 300 390">
+        <rect width="300" height="390" rx="12" fill="#fffdf6"></rect>
+        <path d="M0 12A12 12 0 0 1 12 0H100V16H0Z" fill="#D52B1E"></path><path d="M100 0H200V16H100Z" fill="#F9E300"></path><path d="M200 0H288A12 12 0 0 1 300 12V16H200Z" fill="#007A3D"></path>
+        <rect x="16" y="30" width="268" height="344" rx="6" fill="none" stroke="#9c5a2c" stroke-width="1.5" stroke-dasharray="5 4"></rect>
+        <text x="150" y="88" text-anchor="middle" font-family="Poppins,sans-serif" font-size="25" font-weight="800" fill="#00432a">Certificado</text>
+        <text x="150" y="108" text-anchor="middle" font-family="Poppins,sans-serif" font-size="13" fill="#52625d">de idioma originario</text>
+        <g fill="#cfdad4"><rect x="50" y="122" width="200" height="11" rx="5.5" fill="#13302a"></rect><rect x="36" y="148" width="228" height="6" rx="3"></rect><rect x="36" y="163" width="228" height="6" rx="3"></rect><rect x="66" y="178" width="168" height="6" rx="3"></rect></g>
+        <g id="qr" transform="translate(40 212)" fill="#13302a"><rect x="48" y="0" width="6.2" height="6.2"></rect><rect x="60" y="0" width="6.2" height="6.2"></rect><rect x="36" y="12" width="6.2" height="6.2"></rect><rect x="42" y="12" width="6.2" height="6.2"></rect><rect x="48" y="12" width="6.2" height="6.2"></rect><rect x="36" y="18" width="6.2" height="6.2"></rect><rect x="48" y="18" width="6.2" height="6.2"></rect><rect x="36" y="24" width="6.2" height="6.2"></rect><rect x="54" y="24" width="6.2" height="6.2"></rect><rect x="60" y="24" width="6.2" height="6.2"></rect><rect x="36" y="30" width="6.2" height="6.2"></rect><rect x="42" y="30" width="6.2" height="6.2"></rect><rect x="48" y="30" width="6.2" height="6.2"></rect><rect x="54" y="30" width="6.2" height="6.2"></rect><rect x="60" y="30" width="6.2" height="6.2"></rect><rect x="6" y="36" width="6.2" height="6.2"></rect><rect x="12" y="36" width="6.2" height="6.2"></rect><rect x="30" y="36" width="6.2" height="6.2"></rect><rect x="36" y="36" width="6.2" height="6.2"></rect><rect x="54" y="36" width="6.2" height="6.2"></rect><rect x="72" y="36" width="6.2" height="6.2"></rect><rect x="78" y="36" width="6.2" height="6.2"></rect><rect x="96" y="36" width="6.2" height="6.2"></rect><rect x="0" y="42" width="6.2" height="6.2"></rect><rect x="12" y="42" width="6.2" height="6.2"></rect><rect x="24" y="42" width="6.2" height="6.2"></rect><rect x="42" y="42" width="6.2" height="6.2"></rect><rect x="54" y="42" width="6.2" height="6.2"></rect><rect x="66" y="42" width="6.2" height="6.2"></rect><rect x="78" y="42" width="6.2" height="6.2"></rect><rect x="90" y="42" width="6.2" height="6.2"></rect><rect x="12" y="48" width="6.2" height="6.2"></rect><rect x="18" y="48" width="6.2" height="6.2"></rect><rect x="42" y="48" width="6.2" height="6.2"></rect><rect x="48" y="48" width="6.2" height="6.2"></rect><rect x="54" y="48" width="6.2" height="6.2"></rect><rect x="78" y="48" width="6.2" height="6.2"></rect><rect x="84" y="48" width="6.2" height="6.2"></rect><rect x="0" y="54" width="6.2" height="6.2"></rect><rect x="6" y="54" width="6.2" height="6.2"></rect><rect x="12" y="54" width="6.2" height="6.2"></rect><rect x="18" y="54" width="6.2" height="6.2"></rect><rect x="60" y="54" width="6.2" height="6.2"></rect><rect x="66" y="54" width="6.2" height="6.2"></rect><rect x="72" y="54" width="6.2" height="6.2"></rect><rect x="78" y="54" width="6.2" height="6.2"></rect><rect x="84" y="54" width="6.2" height="6.2"></rect><rect x="12" y="60" width="6.2" height="6.2"></rect><rect x="24" y="60" width="6.2" height="6.2"></rect><rect x="30" y="60" width="6.2" height="6.2"></rect><rect x="42" y="60" width="6.2" height="6.2"></rect><rect x="60" y="60" width="6.2" height="6.2"></rect><rect x="78" y="60" width="6.2" height="6.2"></rect><rect x="90" y="60" width="6.2" height="6.2"></rect><rect x="96" y="60" width="6.2" height="6.2"></rect><rect x="48" y="66" width="6.2" height="6.2"></rect><rect x="60" y="66" width="6.2" height="6.2"></rect><rect x="66" y="66" width="6.2" height="6.2"></rect><rect x="78" y="66" width="6.2" height="6.2"></rect><rect x="96" y="66" width="6.2" height="6.2"></rect><rect x="72" y="72" width="6.2" height="6.2"></rect><rect x="78" y="72" width="6.2" height="6.2"></rect><rect x="84" y="72" width="6.2" height="6.2"></rect><rect x="90" y="72" width="6.2" height="6.2"></rect><rect x="96" y="72" width="6.2" height="6.2"></rect><rect x="36" y="78" width="6.2" height="6.2"></rect><rect x="42" y="78" width="6.2" height="6.2"></rect><rect x="48" y="78" width="6.2" height="6.2"></rect><rect x="72" y="78" width="6.2" height="6.2"></rect><rect x="78" y="78" width="6.2" height="6.2"></rect><rect x="36" y="84" width="6.2" height="6.2"></rect><rect x="48" y="84" width="6.2" height="6.2"></rect><rect x="66" y="84" width="6.2" height="6.2"></rect><rect x="78" y="84" width="6.2" height="6.2"></rect><rect x="90" y="84" width="6.2" height="6.2"></rect><rect x="36" y="90" width="6.2" height="6.2"></rect><rect x="54" y="90" width="6.2" height="6.2"></rect><rect x="60" y="90" width="6.2" height="6.2"></rect><rect x="78" y="90" width="6.2" height="6.2"></rect><rect x="84" y="90" width="6.2" height="6.2"></rect><rect x="36" y="96" width="6.2" height="6.2"></rect><rect x="42" y="96" width="6.2" height="6.2"></rect><rect x="48" y="96" width="6.2" height="6.2"></rect><rect x="54" y="96" width="6.2" height="6.2"></rect><rect x="60" y="96" width="6.2" height="6.2"></rect><rect x="66" y="96" width="6.2" height="6.2"></rect><rect x="72" y="96" width="6.2" height="6.2"></rect><rect x="78" y="96" width="6.2" height="6.2"></rect><rect x="84" y="96" width="6.2" height="6.2"></rect><rect x="90" y="96" width="6.2" height="6.2"></rect><rect x="96" y="96" width="6.2" height="6.2"></rect><path fill-rule="evenodd" transform="translate(0,0)" d="M0 0h30v30H0zM5 5v20h20V5zM10 10h10v10H10z"></path><path fill-rule="evenodd" transform="translate(72,0)" d="M0 0h30v30H0zM5 5v20h20V5zM10 10h10v10H10z"></path><path fill-rule="evenodd" transform="translate(0,72)" d="M0 0h30v30H0zM5 5v20h20V5zM10 10h10v10H10z"></path></g>
+        <rect class="marca-cod" x="155" y="35" width="122" height="24" rx="7"></rect>
+        <text x="216" y="51" text-anchor="middle" font-family="Poppins,sans-serif" font-size="12" font-weight="700" fill="#13302a">00000000000000</text>
+        <path d="m202 296-9 40 17-9 10 14 5-41zM242 296l9 40-17-9-10 14-5-41z" fill="#a91e14"></path>
+        <circle cx="222" cy="262" r="38" fill="#D52B1E"></circle><circle cx="222" cy="262" r="29" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="3 4"></circle><path d="m209 262 9 10 18-20" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"></path>
+      </svg>
+      <svg class="gente" viewBox="40 424 760 442" aria-hidden="true">
+  <g transform="translate(206 6)"><g class="habla h2"><g class="ella3">
+      <path d="M130 600C120 496 308 496 298 600L306 760H122Z" fill="#1c100a"></path>
+      <path d="M58 866C64 752 122 704 214 704S364 752 370 866Z" fill="#F28C1E"></path>
+      <path d="M120 738Q214 706 308 738L326 780Q214 820 102 780Z" fill="#fffdf6"></path><path d="M112 768l17-14 17 20 17-14 17 19 17-14 17 17 17-14 17 14 17-19 17 14 17-20 17 14" fill="none" stroke="#D52B1E" stroke-width="6" stroke-linejoin="round"></path>
+      <path d="M190 640h48v70q-24 26-48 0z" fill="#a4653a"></path>
+      <path d="M148 586C148 526 280 526 280 586 280 642 250 678 214 678S148 642 148 586Z" fill="#bd7a49"></path>
+      <path d="M143 612C134 520 178 502 214 502S294 520 285 612C278 574 262 556 240 550 222 562 180 566 162 566 150 578 147 594 143 612Z" fill="#1c100a"></path>
+      <path d="M141 554Q214 520 287 554L286 572Q214 538 142 572Z" fill="#D52B1E"></path><path d="M168 543l8 8-8 8-8-8zM200 535l8 8-8 8-8-8zM232 535l8 8-8 8-8-8z" fill="#F9E300"></path>
+      <g fill="#ff7fb0"><circle cx="270" cy="528" r="13"></circle><circle cx="288" cy="540" r="13"></circle><circle cx="280" cy="560" r="13"></circle><circle cx="259" cy="556" r="13"></circle><circle cx="253" cy="538" r="13"></circle></g><circle cx="270" cy="544" r="10" fill="#F9E300"></circle>
+      <circle cx="190" cy="594" r="7" fill="#23130c"></circle><circle cx="246" cy="594" r="7" fill="#23130c"></circle><path d="M179 578q11-7 22 0M235 578q11-7 22 0" fill="none" stroke="#23130c" stroke-width="4" stroke-linecap="round"></path>
+      <path d="M219 600q8 16-4 17" fill="none" stroke="#8f5128" stroke-width="4" stroke-linecap="round"></path><circle cx="174" cy="620" r="12" fill="#e58a62" opacity=".7"></circle><circle cx="258" cy="620" r="12" fill="#e58a62" opacity=".7"></circle>
+      <path d="M194 630Q218 658 242 630Q218 638 194 630Z" fill="#fff" stroke="#7a1f16" stroke-width="4" stroke-linejoin="round"></path>
+      <path d="M176 708Q214 758 252 708" fill="none" stroke="#D52B1E" stroke-width="10" stroke-linecap="round" stroke-dasharray="1 13"></path>
+    </g></g></g>
+  <g class="habla"><g class="ella">
+      <path d="M58 866C62 742 118 690 214 690S366 742 372 866Z" fill="#D52B1E"></path>
+      <path d="M96 752C128 706 164 690 214 690S302 706 332 752L214 842Z" fill="#7a1f6b"></path>
+      <path d="M112 735 214 814 316 735 332 752 214 842 96 752Z" fill="#F9E300"></path><path d="M106 744 214 826 322 744" fill="none" stroke="#007A3D" stroke-width="7"></path>
+      <path d="m214 786 13 13-13 13-13-13zM166 750l11 11-11 11-11-11zM262 750l11 11-11 11-11-11z" fill="#fff"></path>
+      <path d="M190 640h48v56q-24 22-48 0z" fill="#a86538"></path>
+      <g fill="none" stroke="#23130c" stroke-width="22" stroke-linecap="round"><path d="M152 600C140 660 146 710 150 756M276 600C288 660 282 710 278 756"></path></g>
+      <path d="M141 752h18v16h-18zM269 752h18v16h-18z" fill="#F9E300"></path>
+      <path d="M146 582C146 520 282 520 282 582 282 640 252 676 214 676S146 640 146 582Z" fill="#c07b48"></path>
+      <path d="M144 596C142 528 176 520 214 520S286 528 284 596C272 560 246 550 214 550S156 560 144 596Z" fill="#23130c"></path>
+      <path d="M112 536C140 556 288 556 316 536 306 520 280 518 268 518H160C148 518 122 520 112 536Z" fill="#4a2413"></path><path d="M160 526C154 452 176 436 214 436S274 452 268 526C236 536 192 536 160 526Z" fill="#6b3a1e"></path><path d="M158 506Q214 520 270 506L268 526Q214 538 160 526Z" fill="#F9E300"></path>
+      <circle cx="190" cy="594" r="7" fill="#23130c"></circle><circle cx="246" cy="594" r="7" fill="#23130c"></circle><path d="M179 578q11-7 22 0M235 578q11-7 22 0" fill="none" stroke="#23130c" stroke-width="4" stroke-linecap="round"></path>
+      <path d="M219 600q8 16-4 17" fill="none" stroke="#8f5128" stroke-width="4" stroke-linecap="round"></path><circle cx="174" cy="620" r="12" fill="#e58a62" opacity=".7"></circle><circle cx="258" cy="620" r="12" fill="#e58a62" opacity=".7"></circle>
+      <path d="M194 630Q218 658 242 630Q218 638 194 630Z" fill="#fff" stroke="#7a1f16" stroke-width="4" stroke-linejoin="round"></path>
+      <circle cx="146" cy="622" r="6" fill="#F9E300"></circle><circle cx="282" cy="622" r="6" fill="#F9E300"></circle>
+    </g></g>
+  <g transform="translate(46 0)"><g class="habla h3"><g class="el">
+      <path d="M428 866C434 746 494 700 586 700S738 746 744 866Z" fill="#007A3D"></path>
+      <path d="M441 806Q586 846 731 806L738 832Q586 874 434 832Z" fill="#F9E300"></path><path d="M448 780Q586 820 724 780L728 796Q586 836 444 796Z" fill="#D52B1E"></path>
+      <path d="m500 822 12 12-12 12-12-12zM586 832l12 12-12 12-12-12zM672 822l12 12-12 12-12-12z" fill="#D52B1E"></path>
+      <path d="M562 654h48v56q-24 24-48 0z" fill="#99592f"></path><path d="M548 702 586 752 624 702 610 694Q586 724 562 694Z" fill="#fff"></path>
+      <path d="M518 594C518 534 654 534 654 594 654 654 624 692 586 692S518 654 518 594Z" fill="#b06d3e"></path>
+      <path d="M508 596C500 520 536 474 586 474S672 520 664 596L668 664 646 690 640 600C620 576 552 576 532 600L526 690 504 664Z" fill="#1b5faa"></path>
+      <path d="M509 566Q586 536 663 566L664 588Q586 556 508 588Z" fill="#F9E300"></path><path d="M520 534Q586 508 652 534L656 550Q586 522 516 550Z" fill="#D52B1E"></path><path d="m556 490 10 12-10 12-10-12zM586 484l10 12-10 12-10-12zM616 490l10 12-10 12-10-12z" fill="#fff"></path>
+      <circle cx="586" cy="466" r="17" fill="#D52B1E"></circle><g stroke="#F9E300" stroke-width="7" stroke-linecap="round"><path d="M520 684v34M652 684v34"></path></g><circle cx="520" cy="724" r="10" fill="#D52B1E"></circle><circle cx="652" cy="724" r="10" fill="#D52B1E"></circle>
+      <circle cx="560" cy="614" r="7" fill="#23130c"></circle><circle cx="614" cy="614" r="7" fill="#23130c"></circle><path d="M549 598q11-7 22 0M603 598q11-7 22 0" fill="none" stroke="#23130c" stroke-width="5" stroke-linecap="round"></path>
+      <path d="M582 618q-8 17 5 18" fill="none" stroke="#7d451f" stroke-width="4" stroke-linecap="round"></path><path d="M566 652Q586 672 608 650" fill="none" stroke="#5e2a12" stroke-width="5" stroke-linecap="round"></path>
+    </g></g></g>
+</svg>
+      <span class="globo g1">Kamisaraki<small>Aymara</small></span>
+      <span class="globo g2">Napaykullayki<small>Quechua</small></span>
+      <span class="globo g3">Mba’éichapa<small>Guaraní</small></span>
+    </div>
+
+<div class="tramites" id="tramites">
+  <ul>
+        <li><a class="t pausa" style="--c:#007A3D" href="https://siscert.ipelc.gob.bo/solicitud">
+      <span class="ico"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h7M14 3l5 5v2M14 3v5h5M8 13h5M8 17h3"></path><path d="m15 19 5-5 2 2-5 5h-2z"></path></svg></span>
+      <strong>Inscribirme a la evaluación</strong><span class="d">Llene el formulario y adjunte su comprobante de depósito.</span>
+      <span class="ir">Reabre el 4 de enero</span>    </a></li>
+        <li><a class="t" style="--c:#D52B1E" href="https://siscert.ipelc.gob.bo/consulta-certificado">
+      <span class="ico"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m21 21-5-5M8 11l2 2 4-4"></path></svg></span>
+      <strong>¿Ya está listo mi certificado?</strong><span class="d">Consúltelo con su cédula de identidad y fecha de nacimiento.</span>
+      <span class="ir">Consultar <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span>
+    </a></li>
+    <li><button class="t" style="--c:#9c5a2c" type="button" id="abrir" aria-haspopup="dialog">
+      <span class="ico"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 8V3h10v5M7 17H5a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><path d="M7 14h10v7H7z"></path></svg></span>
+      <strong>Reimprimir mi solicitud</strong><span class="d">Recupere su solicitud con el número de su depósito.</span>
+      <span class="ir">Reimprimir <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span>
+    </button></li>
+  </ul>
+</div>
+</div>
+
+<section class="s w" id="pasos">
+  <h2>Cómo inscribirse a la evaluación</h2>
+  <p class="sub">Tenga a mano su cédula de identidad y una foto o PDF de su comprobante de depósito.</p>
+  <ol class="pasos">
+    <li><b>Complete sus datos</b><span>Datos personales y lugar de residencia, tal como figuran en su cédula.</span></li>
+    <li><b>Elija su idioma</b><span>Seleccione el idioma originario que quiere certificar y la modalidad.</span></li>
+    <li><b>Adjunte el comprobante</b><span>Escriba el número de boleta y suba el archivo en PDF, JPG o PNG.</span></li>
+    <li><b>Revise y envíe</b><span>Compruebe que todo esté correcto y guarde la solicitud que se genera.</span></li>
+  </ol>
+</section>
+
+<section class="idiomas" id="idiomas">
+  <div class="w">
+    <h2>38 idiomas para elegir</h2>
+    <p class="sub">Estos son los idiomas disponibles en el formulario de inscripción, con el sello de su Instituto de Lengua y Cultura.</p>
+    <svg class="gente" viewBox="40 424 760 442" aria-hidden="true">
+  <g transform="translate(206 6)"><g class="habla h2"><g class="ella3">
+      <path d="M130 600C120 496 308 496 298 600L306 760H122Z" fill="#1c100a"></path>
+      <path d="M58 866C64 752 122 704 214 704S364 752 370 866Z" fill="#F28C1E"></path>
+      <path d="M120 738Q214 706 308 738L326 780Q214 820 102 780Z" fill="#fffdf6"></path><path d="M112 768l17-14 17 20 17-14 17 19 17-14 17 17 17-14 17 14 17-19 17 14 17-20 17 14" fill="none" stroke="#D52B1E" stroke-width="6" stroke-linejoin="round"></path>
+      <path d="M190 640h48v70q-24 26-48 0z" fill="#a4653a"></path>
+      <path d="M148 586C148 526 280 526 280 586 280 642 250 678 214 678S148 642 148 586Z" fill="#bd7a49"></path>
+      <path d="M143 612C134 520 178 502 214 502S294 520 285 612C278 574 262 556 240 550 222 562 180 566 162 566 150 578 147 594 143 612Z" fill="#1c100a"></path>
+      <path d="M141 554Q214 520 287 554L286 572Q214 538 142 572Z" fill="#D52B1E"></path><path d="M168 543l8 8-8 8-8-8zM200 535l8 8-8 8-8-8zM232 535l8 8-8 8-8-8z" fill="#F9E300"></path>
+      <g fill="#ff7fb0"><circle cx="270" cy="528" r="13"></circle><circle cx="288" cy="540" r="13"></circle><circle cx="280" cy="560" r="13"></circle><circle cx="259" cy="556" r="13"></circle><circle cx="253" cy="538" r="13"></circle></g><circle cx="270" cy="544" r="10" fill="#F9E300"></circle>
+      <circle cx="190" cy="594" r="7" fill="#23130c"></circle><circle cx="246" cy="594" r="7" fill="#23130c"></circle><path d="M179 578q11-7 22 0M235 578q11-7 22 0" fill="none" stroke="#23130c" stroke-width="4" stroke-linecap="round"></path>
+      <path d="M219 600q8 16-4 17" fill="none" stroke="#8f5128" stroke-width="4" stroke-linecap="round"></path><circle cx="174" cy="620" r="12" fill="#e58a62" opacity=".7"></circle><circle cx="258" cy="620" r="12" fill="#e58a62" opacity=".7"></circle>
+      <path d="M194 630Q218 658 242 630Q218 638 194 630Z" fill="#fff" stroke="#7a1f16" stroke-width="4" stroke-linejoin="round"></path>
+      <path d="M176 708Q214 758 252 708" fill="none" stroke="#D52B1E" stroke-width="10" stroke-linecap="round" stroke-dasharray="1 13"></path>
+    </g></g></g>
+  <g class="habla"><g class="ella">
+      <path d="M58 866C62 742 118 690 214 690S366 742 372 866Z" fill="#D52B1E"></path>
+      <path d="M96 752C128 706 164 690 214 690S302 706 332 752L214 842Z" fill="#7a1f6b"></path>
+      <path d="M112 735 214 814 316 735 332 752 214 842 96 752Z" fill="#F9E300"></path><path d="M106 744 214 826 322 744" fill="none" stroke="#007A3D" stroke-width="7"></path>
+      <path d="m214 786 13 13-13 13-13-13zM166 750l11 11-11 11-11-11zM262 750l11 11-11 11-11-11z" fill="#fff"></path>
+      <path d="M190 640h48v56q-24 22-48 0z" fill="#a86538"></path>
+      <g fill="none" stroke="#23130c" stroke-width="22" stroke-linecap="round"><path d="M152 600C140 660 146 710 150 756M276 600C288 660 282 710 278 756"></path></g>
+      <path d="M141 752h18v16h-18zM269 752h18v16h-18z" fill="#F9E300"></path>
+      <path d="M146 582C146 520 282 520 282 582 282 640 252 676 214 676S146 640 146 582Z" fill="#c07b48"></path>
+      <path d="M144 596C142 528 176 520 214 520S286 528 284 596C272 560 246 550 214 550S156 560 144 596Z" fill="#23130c"></path>
+      <path d="M112 536C140 556 288 556 316 536 306 520 280 518 268 518H160C148 518 122 520 112 536Z" fill="#4a2413"></path><path d="M160 526C154 452 176 436 214 436S274 452 268 526C236 536 192 536 160 526Z" fill="#6b3a1e"></path><path d="M158 506Q214 520 270 506L268 526Q214 538 160 526Z" fill="#F9E300"></path>
+      <circle cx="190" cy="594" r="7" fill="#23130c"></circle><circle cx="246" cy="594" r="7" fill="#23130c"></circle><path d="M179 578q11-7 22 0M235 578q11-7 22 0" fill="none" stroke="#23130c" stroke-width="4" stroke-linecap="round"></path>
+      <path d="M219 600q8 16-4 17" fill="none" stroke="#8f5128" stroke-width="4" stroke-linecap="round"></path><circle cx="174" cy="620" r="12" fill="#e58a62" opacity=".7"></circle><circle cx="258" cy="620" r="12" fill="#e58a62" opacity=".7"></circle>
+      <path d="M194 630Q218 658 242 630Q218 638 194 630Z" fill="#fff" stroke="#7a1f16" stroke-width="4" stroke-linejoin="round"></path>
+      <circle cx="146" cy="622" r="6" fill="#F9E300"></circle><circle cx="282" cy="622" r="6" fill="#F9E300"></circle>
+    </g></g>
+  <g transform="translate(46 0)"><g class="habla h3"><g class="el">
+      <path d="M428 866C434 746 494 700 586 700S738 746 744 866Z" fill="#007A3D"></path>
+      <path d="M441 806Q586 846 731 806L738 832Q586 874 434 832Z" fill="#F9E300"></path><path d="M448 780Q586 820 724 780L728 796Q586 836 444 796Z" fill="#D52B1E"></path>
+      <path d="m500 822 12 12-12 12-12-12zM586 832l12 12-12 12-12-12zM672 822l12 12-12 12-12-12z" fill="#D52B1E"></path>
+      <path d="M562 654h48v56q-24 24-48 0z" fill="#99592f"></path><path d="M548 702 586 752 624 702 610 694Q586 724 562 694Z" fill="#fff"></path>
+      <path d="M518 594C518 534 654 534 654 594 654 654 624 692 586 692S518 654 518 594Z" fill="#b06d3e"></path>
+      <path d="M508 596C500 520 536 474 586 474S672 520 664 596L668 664 646 690 640 600C620 576 552 576 532 600L526 690 504 664Z" fill="#1b5faa"></path>
+      <path d="M509 566Q586 536 663 566L664 588Q586 556 508 588Z" fill="#F9E300"></path><path d="M520 534Q586 508 652 534L656 550Q586 522 516 550Z" fill="#D52B1E"></path><path d="m556 490 10 12-10 12-10-12zM586 484l10 12-10 12-10-12zM616 490l10 12-10 12-10-12z" fill="#fff"></path>
+      <circle cx="586" cy="466" r="17" fill="#D52B1E"></circle><g stroke="#F9E300" stroke-width="7" stroke-linecap="round"><path d="M520 684v34M652 684v34"></path></g><circle cx="520" cy="724" r="10" fill="#D52B1E"></circle><circle cx="652" cy="724" r="10" fill="#D52B1E"></circle>
+      <circle cx="560" cy="614" r="7" fill="#23130c"></circle><circle cx="614" cy="614" r="7" fill="#23130c"></circle><path d="M549 598q11-7 22 0M603 598q11-7 22 0" fill="none" stroke="#23130c" stroke-width="5" stroke-linecap="round"></path>
+      <path d="M582 618q-8 17 5 18" fill="none" stroke="#7d451f" stroke-width="4" stroke-linecap="round"></path><path d="M566 652Q586 672 608 650" fill="none" stroke="#5e2a12" stroke-width="5" stroke-linecap="round"></path>
+    </g></g></g>
+</svg>
+    <ul id="lista-idiomas"><li class=""><span class="disco"><img src="IPELC%20_%20Sistema%20de%20Certificaci%C3%B3n_files/afro_kp6x.webp" alt="" width="92" height="92" loading="lazy" decoding="async"></span>Afroboliviano</li><li class=""><span class="disco"><img src="IPELC%20_%20Sistema%20de%20Certificaci%C3%B3n_files/araona_kp6x.webp" alt="" width="92" height="92" loading="lazy" decoding="async"></span>Araona</li><li class=""><span class="disco"><img src="IPELC%20_%20Sistema%20de%20Certificaci%C3%B3n_files/aymara_kp6x.webp" alt="" width="92" height="92" loading="lazy" decoding="async"></span>Aymara</li><li class=""><span class="disco"><img src="IPELC%20_%20Sistema%20de%20Certificaci%C3%B3n_files/baure_kp6x.webp" alt="" width="92" height="92" loading="lazy" decoding="async"></span>Baure</li><li class=""><span class="disco"><img src="IPELC%20_%20Sistema%20de%20Certificaci%C3%B3n_files/monkox_kp6x.webp" alt="" width="92" height="92" loading="lazy" decoding="async"></span>Besiro</li><li class=""><span class="disco"><img src="IPELC%20_%20Sistema%20de%20Certificaci%C3%B3n_files/canichana_kp6x.webp" alt="" width="92" height="92" loading="lazy" decoding="async"></span>Canichana</li><li class=""><span class="disco"><img src="IPELC%20_%20Sistema%20de%20Certificaci%C3%B3n_files/cayubaba_kp6x.webp" alt="" width="92" height="92" loading="lazy" decoding="async"></span>Cayubaba</li><li class=""><span class="disco"><img src="IPELC%20_%20Sistema%20de%20Certificaci%C3%B3n_files/chacobo_kp6x.webp" alt="" width="92" height="92" loading="lazy" decoding="async"></span>Chacobo</li><li class=""><span class="disco"><img src="IPELC%20_%20Sistema%20de%20Certificaci%C3%B3n_files/ese-ejja_kp6x.webp" alt="" width="92" height="92" loading="lazy" decoding="async"></span>Ese Ejja</li><li class=""><span class="disco"><img src="IPELC%20_%20Sistema%20de%20Certificaci%C3%B3n_files/guarani_kp6x.webp" alt="" width="92" height="92" loading="lazy" decoding="async"></span>Guarani</li><li class=""><span class="disco"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M18 3h12v6h6v3h3v6h6v12h-6v6h-3v3h-6v6H18v-6h-6v-3H9v-6H3V18h6v-6h3V9h6Z" fill="#007A3D"></path><path d="M20 12h8v5h3v3h5v8h-5v3h-3v5h-8v-5h-3v-3h-5v-8h5v-3h3Z" fill="#F9E300"></path><circle cx="24" cy="24" r="4" fill="#D52B1E"></circle></svg></span>Guarasu'we</li><li class=""><span class="disco"><img src="IPELC%20_%20Sistema%20de%20Certificaci%C3%B3n_files/gwarayu_kp6x.webp" alt="" width="92" height="92" loading="lazy" decoding="async"></span>Gwarayu</li><li class=""><span class="disco"><img src="IPELC%20_%20Sistema%20de%20Certificaci%C3%B3n_files/itonama_kp6x.webp" alt="" width="92" height="92" loading="lazy" decoding="async"></span>Itonama</li><li class=""><span class="disco"><img src="IPELC%20_%20Sistema%20de%20Certificaci%C3%B3n_files/joaquiniano_kp6x.webp" alt="" width="92" height="92" loading="lazy" decoding="async"></span>Joaquiniano</li><li class=""><span class="disco"><img src="IPELC%20_%20Sistema%20de%20Certificaci%C3%B3n_files/kabineno_kp6x.webp" alt="" width="92" height="92" loading="lazy" decoding="async"></span>Kabineña</li><li class=""><span class="disco"><img src="IPELC%20_%20Sistema%20de%20Certificaci%C3%B3n_files/kallawaya_kp6x.webp" alt="" width="92" height="92" loading="lazy" decoding="async"></span>Kallawaya</li><li class=""><span class="disco"><img src="IPELC%20_%20Sistema%20de%20Certificaci%C3%B3n_files/leco_kp6x.webp" alt="" width="92" height="92" loading="lazy" decoding="async"></span>Leco</li><li class="on"><span class="disco"><img src="IPELC%20_%20Sistema%20de%20Certificaci%C3%B3n_files/machineri_kp6x.webp" alt="" width="92" height="92" loading="lazy" decoding="async"></span>Machineri</li><li class=""><span class="disco"><img src="IPELC%20_%20Sistema%20de%20Certificaci%C3%B3n_files/maropa_kp6x.webp" alt="" width="92" height="92" loading="lazy" decoding="async"></span>Maropa</li><li class=""><span class="disco"><img src="IPELC%20_%20Sistema%20de%20Certificaci%C3%B3n_files/mojeno-ignaciano_kp6x.webp" alt="" width="92" height="92" loading="lazy" decoding="async"></span>Mojeño Ignaciano</li><li class=""><span class="disco"><img src="IPELC%20_%20Sistema%20de%20Certificaci%C3%B3n_files/mojeno-trinitario_kp6x.webp" alt="" width="92" height="92" loading="lazy" decoding="async"></span>Mojeño Trinitario</li><li class=""><span class="disco"><img src="IPELC%20_%20Sistema%20de%20Certificaci%C3%B3n_files/more_kp6x.webp" alt="" width="92" height="92" loading="lazy" decoding="async"></span>Moré</li><li class=""><span class="disco"><img src="IPELC%20_%20Sistema%20de%20Certificaci%C3%B3n_files/moseten_kp6x.webp" alt="" width="92" height="92" loading="lazy" decoding="async"></span>Mosetén</li><li class=""><span class="disco"><img src="IPELC%20_%20Sistema%20de%20Certificaci%C3%B3n_files/movima_kp6x.webp" alt="" width="92" height="92" loading="lazy" decoding="async"></span>Movima</li><li class=""><span class="disco"><img src="IPELC%20_%20Sistema%20de%20Certificaci%C3%B3n_files/pacahuara_kp6x.webp" alt="" width="92" height="92" loading="lazy" decoding="async"></span>Pacawara</li><li class=""><span class="disco"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M18 3h12v6h6v3h3v6h6v12h-6v6h-3v3h-6v6H18v-6h-6v-3H9v-6H3V18h6v-6h3V9h6Z" fill="#007A3D"></path><path d="M20 12h8v5h3v3h5v8h-5v3h-3v5h-8v-5h-3v-3h-5v-8h5v-3h3Z" fill="#F9E300"></path><circle cx="24" cy="24" r="4" fill="#D52B1E"></circle></svg></span>Puquina</li><li class=""><span class="disco"><img src="IPELC%20_%20Sistema%20de%20Certificaci%C3%B3n_files/quechua_kp6x.webp" alt="" width="92" height="92" loading="lazy" decoding="async"></span>Quechua</li><li class=""><span class="disco"><img src="IPELC%20_%20Sistema%20de%20Certificaci%C3%B3n_files/siriono_kp6x.webp" alt="" width="92" height="92" loading="lazy" decoding="async"></span>Siriono</li><li class=""><span class="disco"><img src="IPELC%20_%20Sistema%20de%20Certificaci%C3%B3n_files/tacana_kp6x.webp" alt="" width="92" height="92" loading="lazy" decoding="async"></span>Tacana</li><li class=""><span class="disco"><img src="IPELC%20_%20Sistema%20de%20Certificaci%C3%B3n_files/tapiete_kp6x.webp" alt="" width="92" height="92" loading="lazy" decoding="async"></span>Tapiete</li><li class=""><span class="disco"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M18 3h12v6h6v3h3v6h6v12h-6v6h-3v3h-6v6H18v-6h-6v-3H9v-6H3V18h6v-6h3V9h6Z" fill="#007A3D"></path><path d="M20 12h8v5h3v3h5v8h-5v3h-3v5h-8v-5h-3v-3h-5v-8h5v-3h3Z" fill="#F9E300"></path><circle cx="24" cy="24" r="4" fill="#D52B1E"></circle></svg></span>Toromona</li><li class=""><span class="disco"><img src="IPELC%20_%20Sistema%20de%20Certificaci%C3%B3n_files/tsimane_kp6x.webp" alt="" width="92" height="92" loading="lazy" decoding="async"></span>Tsimane'</li><li class=""><span class="disco"><img src="IPELC%20_%20Sistema%20de%20Certificaci%C3%B3n_files/uru_kp6x.webp" alt="" width="92" height="92" loading="lazy" decoding="async"></span>Uru</li><li class=""><span class="disco"><img src="IPELC%20_%20Sistema%20de%20Certificaci%C3%B3n_files/weenhayek_kp6x.webp" alt="" width="92" height="92" loading="lazy" decoding="async"></span>Weenhayek</li><li class=""><span class="disco"><img src="IPELC%20_%20Sistema%20de%20Certificaci%C3%B3n_files/yaminawa_kp6x.webp" alt="" width="92" height="92" loading="lazy" decoding="async"></span>Yaminawa</li><li class=""><span class="disco"><img src="IPELC%20_%20Sistema%20de%20Certificaci%C3%B3n_files/bia-yuqui_kp6x.webp" alt="" width="92" height="92" loading="lazy" decoding="async"></span>Yuqui</li><li class=""><span class="disco"><img src="IPELC%20_%20Sistema%20de%20Certificaci%C3%B3n_files/yurakare_kp6x.webp" alt="" width="92" height="92" loading="lazy" decoding="async"></span>Yurakare</li><li class=""><span class="disco"><img src="IPELC%20_%20Sistema%20de%20Certificaci%C3%B3n_files/ayoreo_kp6x.webp" alt="" width="92" height="92" loading="lazy" decoding="async"></span>Zamuco</li></ul>
+  </div>
+</section>
+<div class="telar" aria-hidden="true"></div>
+
+<section class="s w preg" id="preguntas">
+  <div><h2>Preguntas frecuentes</h2><p class="sub">Lo que más conviene saber antes de empezar.</p></div>
+  <div>
+        <details open=""><summary>¿Dónde está el código del certificado?<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></summary><p>Es el número impreso en la parte superior derecha del certificado. Suele tener entre 10 y 17 dígitos. También puede escanear el QR con la cámara de su celular y se abrirá la verificación directamente.</p></details>
+    <details><summary>¿Cuál es la diferencia entre verificar y consultar?<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></summary><p>Verificar comprueba que un certificado ya entregado es auténtico. <a href="https://siscert.ipelc.gob.bo/consulta-certificado">Consultar</a> le dice si el certificado que está tramitando ya está listo.</p></details>
+    <details><summary>Perdí la solicitud que imprimí, ¿qué hago?<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></summary><p>Use «Reimprimir mi solicitud» con el número de su depósito. Si la solicitud ya fue evaluada y aprobada, no se puede reimprimir.</p></details>
+    <details><summary>¿Qué número de comprobante debo escribir?<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></summary><p>Solo los dígitos que figuran en su comprobante, normalmente 8. No agregue ceros ni letras.</p></details>
+  </div>
+</section>
+</main>
+
+<div class="telar pie" aria-hidden="true"></div>
+<footer><div class="w"><span class="sello"><img src="IPELC%20_%20Sistema%20de%20Certificaci%C3%B3n_files/ipelc-logo_kp6x.png" alt=""></span><div><b>Instituto Plurinacional de Estudio de Lenguas y Culturas</b>Estado Plurinacional de Bolivia · © 2026</div></div></footer>
+
+<dialog id="reimpresion" aria-labelledby="re-titulo" data-abrir="0">
+  <div class="franja"></div>
+  <button class="cerrar" type="button" id="cerrar" aria-label="Cerrar"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg></button>
+  <form class="in" method="get" action="https://siscert.ipelc.gob.bo/re-PrintSolicitud">
+    <h2 id="re-titulo">Reimprimir mi solicitud</h2>
+    <p>Escriba el número del depósito con el que se inscribió.</p>
+            <label for="deposito">Número de depósito</label>
+    <input class="campo" id="deposito" name="dni" type="text" inputmode="numeric" autocomplete="off" placeholder="Ej.: 12345678" required="">
+    <button class="btn" type="submit">Buscar y reimprimir</button>
+  </form>
+</dialog>
+
+
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Verificador: solo digitos, contador y ayuda visual sobre el certificado
+  var nro = $('nro'), cuenta = $('nro-cuenta'), err = $('nro-error');
+  function revisa() {
+    var v = nro.value.replace(/\D/g, '');
+    if (v !== nro.value) nro.value = v;
+    cuenta.textContent = v ? v.length + (v.length === 1 ? ' dígito' : ' dígitos') : '';
+    err.textContent = '';
+  }
+  nro.addEventListener('input', revisa);
+  nro.addEventListener('focus', function () { $('hero').classList.add('enfoca'); });
+  nro.addEventListener('blur', function () { $('hero').classList.remove('enfoca'); });
+  $('verificar').addEventListener('submit', function (e) {
+    e.preventDefault();
+    revisa();
+    var code = (nro.value || '').trim();
+    if (!code) {
+      err.textContent = 'Escriba el código que figura en la parte superior derecha del certificado.';
+      nro.focus();
+      return;
+    }
+    window.location.href = 'Verificador.htm?code=' + encodeURIComponent(code);
+  });
+
+  // Reimpresion
+  var d = $('reimpresion');
+  function suelta() { document.documentElement.classList.remove('fijo'); }
+  function abre() { if (d.showModal) d.showModal(); else d.setAttribute('open', ''); document.documentElement.classList.add('fijo'); $('deposito').focus(); }
+  function cierra() { if (d.close) d.close(); else d.removeAttribute('open'); suelta(); }
+  $('abrir').addEventListener('click', abre);
+  $('cerrar').addEventListener('click', cierra);
+  d.addEventListener('close', suelta);
+  d.addEventListener('click', function (e) { if (e.target === d) cierra(); });
+  d.querySelector('form').addEventListener('submit', function () { $('deposito').value = $('deposito').value.trim(); });
+  if (d.dataset.abrir === '1') abre();
+
+  // QR de adorno (no codifica nada)
+  var q = '', n = 17, c = 6;
+  for (var y = 0; y < n; y++) for (var x = 0; x < n; x++) {
+    var esquina = (x < 6 && y < 6) || (x > 10 && y < 6) || (x < 6 && y > 10);
+    if (!esquina && (x * 7 + y * 5 + x * y * 3) % 11 < 5) q += '<rect x="' + x * c + '" y="' + y * c + '" width="6.2" height="6.2"/>';
+  }
+  [[0, 0], [72, 0], [0, 72]].forEach(function (p) { q += '<path fill-rule="evenodd" transform="translate(' + p + ')" d="M0 0h30v30H0zM5 5v20h20V5zM10 10h10v10H10z"/>'; });
+  $('qr').innerHTML = q;
+
+  addEventListener('scroll', function () { $('cab').classList.toggle('baja', scrollY > 20); }, { passive: true });
+
+  // Un idioma se ilumina por turnos
+  var li = $('lista-idiomas').children, k = -1;
+  if (!quieto && li.length) setInterval(function () {
+    if (k >= 0) li[k].classList.remove('on');
+    k = (k + 7) % li.length; li[k].classList.add('on');
+  }, 1300);
+})();
+</script>
+
+
+
+</body></html>

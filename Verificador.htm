@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="es"><head>
+<meta http-equiv="content-type" content="text/html; charset=UTF-8">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+    <meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate">
+    <meta name="theme-color" content="#00432a">
+    <link rel="icon" type="image/png" href="https://verifica.ipelc.gob.bo/images/ipelc-favicon.png">
+    <title>Verificador de Certificados · IPELC</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com/">
+    <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin="">
+    <link href="Verificador%20de%20Certificados%20%C2%B7%20IPELC_files/css2_J--1.css" rel="stylesheet">
+    
+    <link rel="stylesheet" href="Verificador%20de%20Certificados%20%C2%B7%20IPELC_files/verifica_J--1.css">
+    <link rel="stylesheet" href="Verificador%20de%20Certificados%20%C2%B7%20IPELC_files/identidad_J--1.css">
+
+    <script>
+        // USI 21/12/2026: buscador. Muestra el codigo en grupos de 4, cuenta los digitos y avisa si parece incompleto.
+        // Siempre deja consultar: hay codigos antiguos mas cortos (la mayoria tiene entre 10 y 17 digitos).
+        window.codigoIpelc = function (w) {
+            return {
+                cuenta: '', aviso: '', duda: false,
+                init() {
+                    var v = String(w.codigo || '').replace(/\s+/g, '');
+                    this.$refs.i.value = this.fmt(v); this.mira(v);
+                    if (v) this.$nextTick(() => { this.$refs.i.focus(); this.$refs.i.select(); });
+                },
+                crudo() { return this.$refs.i.value.replace(/\s+/g, ''); },
+                fmt(v) { return /^\d+$/.test(v) ? v.replace(/(\d{4})(?=\d)/g, '$1 ') : v; },
+                escribe() {
+                    var i = this.$refs.i, antes = i.value.slice(0, i.selectionStart).replace(/\s/g, '').length, v = this.crudo(), p = 0, n = 0;
+                    i.value = this.fmt(v);
+                    while (p < i.value.length && n < antes) { if (i.value[p] !== ' ') n++; p++; }
+                    i.setSelectionRange(p, p);
+                    this.aviso = ''; this.duda = false; this.mira(v);
+                },
+                mira(v) {
+                    this.cuenta = !v ? '' : (/^\d+$/.test(v) ? v.length + (v.length === 1 ? ' dígito' : ' dígitos') : v.length + ' caracteres');
+                    var t = document.getElementById('cod-ej');
+                    if (t) { var f = this.fmt(v) || '0000 0000 0000 00'; t.textContent = f; t.setAttribute('font-size', f.length > 17 ? Math.max(7, 11 * 17 / f.length).toFixed(1) : 11); }
+                },
+                enviar(forzar) {
+                    var v = this.crudo();
+                    if (v.length < 5) { this.duda = false; this.aviso = v ? 'El código es demasiado corto. Escríbalo completo, tal como aparece en el certificado.' : 'Escriba el código que está arriba a la derecha del certificado.'; this.$refs.i.focus(); return; }
+                    if (!forzar && /^\d+$/.test(v) && (v.length < 10 || v.length > 17)) {
+                        this.duda = true;
+                        this.aviso = 'Escribió ' + v.length + ' dígitos. La mayoría de los códigos tiene entre 10 y 17: revise si ' + (v.length < 10 ? 'falta' : 'sobra') + ' alguno.';
+                        return;
+                    }
+                    this.aviso = ''; this.duda = false;
+                    w.codigo = v;
+                    document.body.classList.add('consultando'); setTimeout(() => document.body.classList.remove('consultando'), 1600);
+                    w.buscar();
+                }
+            };
+        };
+    </script>
+    <script>
+        // Modo local / demostración: sin bloqueo de dominio ni validación remota.
+        window.__IPELC_OFFLINE_DEMO__ = true;
+    </script>
+
+<!-- Livewire Styles --><style>[wire\:loading][wire\:loading], [wire\:loading\.delay][wire\:loading\.delay], [wire\:loading\.inline-block][wire\:loading\.inline-block], [wire\:loading\.inline][wire\:loading\.inline], [wire\:loading\.block][wire\:loading\.block], [wire\:loading\.flex][wire\:loading\.flex], [wire\:loading\.table][wire\:loading\.table], [wire\:loading\.grid][wire\:loading\.grid], [wire\:loading\.inline-flex][wire\:loading\.inline-flex] {display: none;}[wire\:loading\.delay\.none][wire\:loading\.delay\.none], [wire\:loading\.delay\.shortest][wire\:loading\.delay\.shortest], [wire\:loading\.delay\.shorter][wire\:loading\.delay\.shorter], [wire\:loading\.delay\.short][wire\:loading\.delay\.short], [wire\:loading\.delay\.default][wire\:loading\.delay\.default], [wire\:loading\.delay\.long][wire\:loading\.delay\.long], [wire\:loading\.delay\.longer][wire\:loading\.delay\.longer], [wire\:loading\.delay\.longest][wire\:loading\.delay\.longest] {display: none;}[wire\:offline][wire\:offline] {display: none;}[wire\:dirty]:not(textarea):not(input):not(select) {display: none;}:root {--livewire-progress-bar-color: #2299dd;}[x-cloak] {display: none !important;}[wire\:cloak] {display: none !important;}dialog#livewire-error::backdrop {background-color: rgba(0, 0, 0, .6);}</style>
+<style>/* Make clicks pass-through */
+
+    #nprogress {
+      pointer-events: none;
+    }
+
+    #nprogress .bar {
+      background: var(--livewire-progress-bar-color, #29d);
+
+      position: fixed;
+      z-index: 1031;
+      top: 0;
+      left: 0;
+
+      width: 100%;
+      height: 2px;
+    }
+
+    /* Fancy blur effect */
+    #nprogress .peg {
+      display: block;
+      position: absolute;
+      right: 0px;
+      width: 100px;
+      height: 100%;
+      box-shadow: 0 0 10px var(--livewire-progress-bar-color, #29d), 0 0 5px var(--livewire-progress-bar-color, #29d);
+      opacity: 1.0;
+
+      -webkit-transform: rotate(3deg) translate(0px, -4px);
+          -ms-transform: rotate(3deg) translate(0px, -4px);
+              transform: rotate(3deg) translate(0px, -4px);
+    }
+
+    /* Remove these to get rid of the spinner */
+    #nprogress .spinner {
+      display: block;
+      position: fixed;
+      z-index: 1031;
+      top: 15px;
+      right: 15px;
+    }
+
+    #nprogress .spinner-icon {
+      width: 18px;
+      height: 18px;
+      box-sizing: border-box;
+
+      border: solid 2px transparent;
+      border-top-color: var(--livewire-progress-bar-color, #29d);
+      border-left-color: var(--livewire-progress-bar-color, #29d);
+      border-radius: 50%;
+
+      -webkit-animation: nprogress-spinner 400ms linear infinite;
+              animation: nprogress-spinner 400ms linear infinite;
+    }
+
+    .nprogress-custom-parent {
+      overflow: hidden;
+      position: relative;
+    }
+
+    .nprogress-custom-parent #nprogress .spinner,
+    .nprogress-custom-parent #nprogress .bar {
+      position: absolute;
+    }
+
+    @-webkit-keyframes nprogress-spinner {
+      0%   { -webkit-transform: rotate(0deg); }
+      100% { -webkit-transform: rotate(360deg); }
+    }
+    @keyframes nprogress-spinner {
+      0%   { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+    </style></head>
+
+<body>
+    <div class="franja" aria-hidden="true"><div class="brillo"></div></div>
+    <div class="oficial">
+        <div class="envoltura">
+            <span class="bandera" aria-hidden="true"><span style="background:#D52B1E"></span><span style="background:#F9E300"></span><span style="background:#007934"></span></span>
+            Sitio oficial del Estado Plurinacional de Bolivia
+        </div>
+    </div>
+
+    <header class="cabecera">
+        <div class="envoltura fila">
+            <span class="logos"><img src="Verificador%20de%20Certificados%20%C2%B7%20IPELC_files/logo_ipelc_J--1.png" alt="IPELC"><img src="Verificador%20de%20Certificados%20%C2%B7%20IPELC_files/logo_estado_J--1.png" alt="Estado Plurinacional de Bolivia"></span>
+            <a class="marca" href="https://verifica.ipelc.gob.bo/">
+                <strong>IPELC</strong>
+                <span>Instituto Plurinacional de Estudio de Lenguas y Culturas</span>
+            </a>
+            <div class="sistema">
+                <strong>Verificador de Certificados</strong>
+                <span>de Idiomas Oficiales</span>
+            </div>
+        </div>
+        <nav class="menu" aria-label="Principal">
+            <div class="envoltura">
+                <a class="activo" href="https://verifica.ipelc.gob.bo/" aria-current="page">Verificar</a>
+                <a href="https://verifica.ipelc.gob.bo/#como">Cómo verificar</a>
+                <a href="https://verifica.ipelc.gob.bo/#oficinas">Oficinas e ILC</a>
+                <a href="https://verifica.ipelc.gob.bo/#reportar">Páginas falsas</a>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <div wire:snapshot="{&quot;data&quot;:{&quot;token&quot;:&quot;anEz0MRx4wfqLa3w8M4BuvA&quot;,&quot;codigo&quot;:&quot;2674225437946&quot;,&quot;resultado&quot;:[{&quot;success&quot;:true,&quot;veredicto&quot;:&quot;VALIDO&quot;,&quot;tipo&quot;:&quot;CERTIFICADO COMO HABLANTE DEL IDIOMA ORIGINARIO&quot;,&quot;es_curso&quot;:false,&quot;es_vigente&quot;:true,&quot;mensaje_vigencia&quot;:null,&quot;data&quot;:[{&quot;nombre&quot;:&quot;PAUL FUNES PANTOJA &quot;,&quot;nrodocumento&quot;:&quot;5542344&quot;,&quot;codigocertificado&quot;:&quot;2674225437946&quot;,&quot;idioma&quot;:&quot;QUECHUA - TOM\u00c1S KATARI-KURUSA LLAWI&quot;,&quot;oral&quot;:&quot;Intermedio&quot;,&quot;escrito&quot;:&quot;&quot;,&quot;fechacertificado&quot;:&quot;09-01-2026&quot;},{&quot;s&quot;:&quot;arr&quot;}]},{&quot;s&quot;:&quot;arr&quot;}],&quot;error&quot;:null,&quot;errorTecnico&quot;:false,&quot;buscando&quot;:false,&quot;limite&quot;:false,&quot;consultadoEl&quot;:&quot;25\/12\/2026&quot;},&quot;memo&quot;:{&quot;id&quot;:&quot;aGLUuluV4yLW63suV43O&quot;,&quot;name&quot;:&quot;certificate-verifier&quot;,&quot;path&quot;:&quot;\/&quot;,&quot;method&quot;:&quot;GET&quot;,&quot;release&quot;:&quot;a-a-a&quot;,&quot;children&quot;:{&quot;lw-2022738777-0&quot;:[&quot;div&quot;,&quot;PL3vIOyihnoRKcpeZTLd&quot;]},&quot;scripts&quot;:[],&quot;assets&quot;:[],&quot;errors&quot;:[],&quot;locale&quot;:&quot;en&quot;},&quot;checksum&quot;:&quot;876e23079d21f45ba3062291340037786b51dd34ec56c06ed962bddac56f0ef7&quot;}" wire:effects="{&quot;url&quot;:{&quot;token&quot;:{&quot;as&quot;:&quot;token&quot;,&quot;use&quot;:&quot;replace&quot;,&quot;alwaysShow&quot;:false,&quot;except&quot;:null}}}" wire:id="aGLUuluV4yLW63suV43O">
+    
+    
+    <div wire:loading.flex="" wire:target="buscar" class="cargando" style="display:none" role="status" aria-live="polite">
+        <div class="caja">
+            <div class="rombo">
+                <div class="halo late"></div>
+                <svg class="gira" width="104" height="104" viewBox="0 0 48 48" aria-hidden="true"><path d="M18 3h12v6h6v3h3v6h6v12h-6v6h-3v3h-6v6H18v-6h-6v-3H9v-6H3V18h6v-6h3V9h6Z" fill="#D52B1E"></path><path d="M20 10h8v5h5v5h5v8h-5v5h-5v5h-8v-5h-5v-5h-5v-8h5v-5h5Z" fill="#F9E300"></path><circle cx="24" cy="24" r="6" fill="#007A3D"></circle></svg>
+            </div>
+            <h2>Consultando el registro del IPELC</h2>
+            <div class="telar" aria-hidden="true"><div class="tejido"></div></div>
+            <ol>
+                <li><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#007A3D"></circle><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path></svg> Buscando el código</li>
+                <li><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#007A3D"></circle><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path></svg> Revisando el registro y sus respaldos</li>
+                <li><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#007A3D"></circle><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path></svg> Preparando el resultado</li>
+            </ol>
+        </div>
+    </div>
+
+    <!--[if BLOCK]><![endif]-->        
+                <section class="resultado">
+            <div class="manto" aria-hidden="true"><div class="chakanas"></div><div class="tejido"></div></div>
+            
+            <div class="envoltura">
+                <div class="barra-nueva">
+                    <span class="antetitulo">Resultado de la verificación</span>
+                    <button type="button" class="boton secundario" wire:click="limpiar">Verificar otro certificado</button>
+                </div>
+
+                <article class="credencial sube" aria-labelledby="veredicto">
+                    <div class="veredicto">
+                        <span class="sello-caja"><span class="onda"></span><span class="festejo" aria-hidden="true"><!--[if BLOCK]><![endif]--><i style="--a:0deg"></i><i style="--a:30deg"></i><i style="--a:60deg"></i><i style="--a:90deg"></i><i style="--a:120deg"></i><i style="--a:150deg"></i><i style="--a:180deg"></i><i style="--a:210deg"></i><i style="--a:240deg"></i><i style="--a:270deg"></i><i style="--a:300deg"></i><i style="--a:330deg"></i><!--[if ENDBLOCK]><![endif]--></span><svg class="sello" width="76" height="76" viewBox="0 0 48 48" role="img" aria-label="Sello: válido"><circle cx="24" cy="24" r="23" fill="#007A3D"></circle><circle cx="24" cy="24" r="19" fill="none" stroke="#fff" stroke-width="0.8" stroke-dasharray="1.6 1.8"></circle><path d="M15.5 24.5l5.8 5.8L33 18.5" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>
+                        <div>
+                            <h1 id="veredicto">Certificado válido</h1>
+                            <span class="sub">Registrado en el IPELC.</span>
+                        </div>
+                    </div>
+                    <div class="titular con-sello">
+                        <!--[if BLOCK]><![endif]--><img class="sello-ilc" src="Verificador%20de%20Certificados%20%C2%B7%20IPELC_files/quechua_J--1.webp" alt="" width="84" height="84"><!--[if ENDBLOCK]><![endif]-->                        <span class="e">Titular</span>
+                        <span class="n">PAUL FUNES PANTOJA</span>
+                        <!--[if BLOCK]><![endif]-->                            <span class="ci">C.I. 5542344</span>
+                        <!--[if ENDBLOCK]><![endif]-->                    </div>
+                    <div class="grilla">
+                        <div class="dato"><span>Certificado</span><strong>Hablante del idioma originario</strong></div>
+                        <div class="dato"><span>Idioma</span><strong>QUECHUA - TOMÁS KATARI-KURUSA LLAWI</strong></div>
+                        <div class="dato"><span>Oral / escrito</span><strong>Intermedio</strong></div>
+                        <div class="dato"><span>Emisión</span><strong>09-01-2026</strong></div>
+                    </div>
+                    <div class="pie-cred">
+                        <span class="codigo">2674 2254 3794 6</span>
+                        <span>Consultado el 25/12/2026</span>
+                    </div>
+                </article>
+
+                <div class="lateral">
+                    <section class="tarjeta coteja sube d2" x-data="{ m: [false, false, false, false, false], get n() { return this.m.filter(Boolean).length } }">
+                        <div class="cab"><h2>Compare con el papel</h2><span class="cuenta" x-text="n + ' de 5'">0 de 5</span></div>
+                        <span class="ayuda">Toque cada dato cuando lo haya comprobado en el documento.</span>
+                        <div class="progreso" aria-hidden="true"><div :style="'width:' + (n * 20) + '%'" style="width:0%"></div></div>
+                        <div class="items">
+                            <!--[if BLOCK]><![endif]-->                                <button type="button" class="item" :class="m[0] &amp;&amp; 'si'" :aria-pressed="m[0]" x-on:click="m[0] = !m[0]" aria-pressed="false">
+                                    <template x-if="m[0]"><span class="pop" style="display:flex"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#007A3D"></circle><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path></svg></span></template>
+                                    <template x-if="!m[0]"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5" fill="none" stroke="#8A93A0" stroke-width="1.8"></circle></svg></template>
+                                    <span>Nombre completo</span>
+                                </button>
+                                                            <button type="button" class="item" :class="m[1] &amp;&amp; 'si'" :aria-pressed="m[1]" x-on:click="m[1] = !m[1]" aria-pressed="false">
+                                    <template x-if="m[1]"><span class="pop" style="display:flex"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#007A3D"></circle><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path></svg></span></template>
+                                    <template x-if="!m[1]"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5" fill="none" stroke="#8A93A0" stroke-width="1.8"></circle></svg></template>
+                                    <span>Número de C.I.</span>
+                                </button>
+                                                            <button type="button" class="item" :class="m[2] &amp;&amp; 'si'" :aria-pressed="m[2]" x-on:click="m[2] = !m[2]" aria-pressed="false">
+                                    <template x-if="m[2]"><span class="pop" style="display:flex"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#007A3D"></circle><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path></svg></span></template>
+                                    <template x-if="!m[2]"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5" fill="none" stroke="#8A93A0" stroke-width="1.8"></circle></svg></template>
+                                    <span>Idioma</span>
+                                </button>
+                                                            <button type="button" class="item" :class="m[3] &amp;&amp; 'si'" :aria-pressed="m[3]" x-on:click="m[3] = !m[3]" aria-pressed="false">
+                                    <template x-if="m[3]"><span class="pop" style="display:flex"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#007A3D"></circle><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path></svg></span></template>
+                                    <template x-if="!m[3]"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5" fill="none" stroke="#8A93A0" stroke-width="1.8"></circle></svg></template>
+                                    <span>Nivel oral y escrito</span>
+                                </button>
+                                                            <button type="button" class="item" :class="m[4] &amp;&amp; 'si'" :aria-pressed="m[4]" x-on:click="m[4] = !m[4]" aria-pressed="false">
+                                    <template x-if="m[4]"><span class="pop" style="display:flex"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#007A3D"></circle><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path></svg></span></template>
+                                    <template x-if="!m[4]"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5" fill="none" stroke="#8A93A0" stroke-width="1.8"></circle></svg></template>
+                                    <span>Fecha de emisión</span>
+                                </button>
+                            <!--[if ENDBLOCK]><![endif]-->                        </div>
+                        <div class="todo sube" x-show="n === 5" style="display:none"><strong>Todo coincide.</strong> El documento corresponde a un certificado auténtico del IPELC.</div>
+                    </section>
+
+                    <div class="aviso rojo sube d3">
+                        <strong>¿Algún dato no coincide?</strong>
+                        <span>Puede ser un certificado alterado con el código de otra persona. Repórtelo y acuda al IPELC.</span>
+                        <div><button type="button" class="enlace" wire:click="$dispatch('openReportModal', { codigo: '2674225437946' })">Reportar al IPELC →</button></div>
+                    </div>
+
+                    <div class="aviso cafe sube d4">
+                        <strong>¿Tiene dudas sobre este certificado?</strong>
+                        <span>Acuda con el documento a la oficina central del IPELC en Santa Cruz o al ILC donde fue emitido.</span>
+                        <div><a class="enlace" href="#oficinas">Ver oficinas e ILC →</a></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    <!--[if ENDBLOCK]><![endif]-->
+    
+    <section id="oficinas" class="banda noche"><div class="tejido" aria-hidden="true"></div><div class="envoltura seccion revela">
+        <div style="display:flex;flex-direction:column;gap:6px">
+            <span class="antetitulo">Atención presencial</span>
+            <h2>Ante cualquier duda, acuda al IPELC</h2>
+            <p class="bajada">El IPELC no confirma certificados por teléfono, mensajes ni redes sociales. Aclare su caso en persona, con su certificado y su cédula de identidad.</p>
+        </div>
+        <div class="dos">
+            <div class="tarjeta verde lugar">
+                <span class="icono v"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#007A3D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M5 21V8l7-5 7 5v13M9 21v-6h6v6"></path></svg></span>
+                <div class="cuerpo">
+                    <strong class="titulo">Oficina central · Santa Cruz</strong>
+                    <span class="texto">Atención a nivel nacional. B/ Hamacas, Plan 12, calle 1, N.° 4130, Santa Cruz de la Sierra.</span>
+                </div>
+            </div>
+            <div class="tarjeta cafe lugar">
+                <span class="icono c"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#9A5523" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"></path><circle cx="12" cy="9.5" r="2.5"></circle></svg></span>
+                <div class="cuerpo">
+                    <strong class="titulo">Instituto de Lengua y Cultura (ILC)</strong>
+                    <span class="texto">Acuda al ILC donde se emitió el certificado: el del idioma y pueblo que figura en el documento.</span>
+                    <a class="enlace" href="https://www.ipelc.gob.bo/" rel="noopener">Ver los ILC en ipelc.gob.bo →</a>
+                </div>
+            </div>
+        </div>
+        </div>
+        <div class="ilc" x-data="{ quieto: false, o: null,
+        init() { const ya = () =&gt; this.$root.querySelectorAll('img').forEach(i =&gt; i.loading = 'eager');
+            if (!('IntersectionObserver' in window)) return ya();
+            this.o = new IntersectionObserver(e =&gt; { if (e[0].isIntersecting) { ya(); this.o.disconnect() } }, { rootMargin: '700px' }); this.o.observe(this.$root) },
+        destroy() { this.o &amp;&amp; this.o.disconnect() } }" :class="quieto &amp;&amp; 'quieto'">
+    <div class="envoltura ilc-cab">
+        <h3>Los ILC de los pueblos de Bolivia</h3>
+        <button type="button" class="pausa" x-on:click="quieto = !quieto" :aria-pressed="quieto" x-text="quieto ? 'Mover' : 'Pausar'" aria-pressed="false">Pausar</button>
+    </div>
+    <!--[if BLOCK]><![endif]-->        <div class="cinta ">
+            <!--[if BLOCK]><![endif]-->                <ul>
+                    <!--[if BLOCK]><![endif]-->                        <li><span class="disco"><img src="Verificador%20de%20Certificados%20%C2%B7%20IPELC_files/afro_J--1.webp" alt="" width="92" height="92" loading="eager" decoding="async"></span><span>Afroboliviano</span></li>
+                                            <li><span class="disco"><img src="Verificador%20de%20Certificados%20%C2%B7%20IPELC_files/araona_J--1.webp" alt="" width="92" height="92" loading="eager" decoding="async"></span><span>Araona</span></li>
+                                            <li><span class="disco"><img src="Verificador%20de%20Certificados%20%C2%B7%20IPELC_files/aymara_J--1.webp" alt="" width="92" height="92" loading="eager" decoding="async"></span><span>Aymara</span></li>
+                                            <li><span class="disco"><img src="Verificador%20de%20Certificados%20%C2%B7%20IPELC_files/ayoreo_J--1.webp" alt="" width="92" height="92" loading="eager" decoding="async"></span><span>Ayoreo</span></li>
+                                            <li><span class="disco"><img src="Verificador%20de%20Certificados%20%C2%B7%20IPELC_files/baure_J--1.webp" alt="" width="92" height="92" loading="eager" decoding="async"></span><span>Baure</span></li>
+                                            <li><span class="disco"><img src="Verificador%20de%20Certificados%20%C2%B7%20IPELC_files/bia-yuqui_J--1.webp" alt="" width="92" height="92" loading="eager" decoding="async"></span><span>Bia Yuqui</span></li>
+                                            <li><span class="disco"><img src="Verificador%20de%20Certificados%20%C2%B7%20IPELC_files/canichana_J--1.webp" alt="" width="92" height="92" loading="eager" decoding="async"></span><span>Canichana</span></li>
+                                            <li><span class="disco"><img src="Verificador%20de%20Certificados%20%C2%B7%20IPELC_files/cayubaba_J--1.webp" alt="" width="92" height="92" loading="eager" decoding="async"></span><span>Cayubaba</span></li>
+                                            <li><span class="disco"><img src="Verificador%20de%20Certificados%20%C2%B7%20IPELC_files/chacobo_J--1.webp" alt="" width="92" height="92" loading="eager" decoding="async"></span><span>Chacobo</span></li>
+                                            <li><span class="disco"><img src="Verificador%20de%20Certificados%20%C2%B7%20IPELC_files/monkox_J--1.webp" alt="" width="92" height="92" loading="eager" decoding="async"></span><span>Chiquitano</span></li>
+                                            <li><span class="disco"><img src="Verificador%20de%20Certificados%20%C2%B7%20IPELC_files/ese-ejja_J--1.webp" alt="" width="92" height="92" loading="eager" decoding="async"></span><span>Ese Ejja</span></li>
+                                            <li><span class="disco"><img src="Verificador%20de%20Certificados%20%C2%B7%20IPELC_files/guarani_J--1.webp" alt="" width="92" height="92" loading="eager" decoding="async"></span><span>Guaraní</span></li>
+                                            <li><span class="disco"><img src="Verificador%20de%20Certificados%20%C2%B7%20IPELC_files/gwarayu_J--1.webp" alt="" width="92" height="92" loading="eager" decoding="async"></span><span>Gwarayu</span></li>
+                                            <li><span class="disco"><img src="Verificador%20de%20Certificados%20%C2%B7%20IPELC_files/itonama_J--1.webp" alt="" width="92" height="92" loading="eager" decoding="async"></span><span>Itonama</span></li>
+                                            <li><span class="disco"><img src="Verificador%20de%20Certificados%20%C2%B7%20IPELC_files/joaquiniano_J--1.webp" alt="" width="92" height="92" loading="eager" decoding="async"></span><span>Joaquiniano</span></li>
+                                            <li><span class="disco"><img src="Verificador%20de%20Certificados%20%C2%B7%20IPELC_files/kabineno_J--1.webp" alt="" width="92" height="92" loading="eager" decoding="async"></span><span>Kabineña</span></li>
+                                            <li><span class="disco"><img src="Verificador%20de%20Certificados%20%C2%B7%20IPELC_files/kallawaya_J--1.webp" alt="" width="92" height="92" loading="eager" decoding="async"></span><span>Kallawaya</span></li>
+                                            <li><span class="disco"><img src="Verificador%20de%20Certificados%20%C2%B7%20IPELC_files/leco_J--1.webp" alt="" width="92" height="92" loading="eager" decoding="async"></span><span>Leco</span></li>
+                    <!--[if ENDBLOCK]><![endif]-->                </ul>
+                            <ul aria-hidden="true">
+                    <!--[if BLOCK]><![endif]-->                        <li><span class="disco"><img src="Verificador%20de%20Certificados%20%C2%B7%20IPELC_files/afro_J--1.webp" alt="" width="92" height="92" loading="eager" decoding="async"></span><span>Afroboliviano</span></li>
+                                            <li><span class="disco"><img src="Verificador%20de%20Certificados%20%C2%B7%20IPELC_files/araona_J--1.webp" alt="" width="92" height="92" loading="eager" decoding="async"></span><span>Araona</span></li>
+                                            <li><span class="disco"><img src="Verificador%20de%20Certificados%20%C2%B7%20IPELC_files/aymara_J--1.webp" alt="" width="92" height="92" loading="eager" decoding="async"></span><span>Aymara</span></li>
+                                            <li><span class="disco"><img src="Verificador%20de%20Certificados%20%C2%B7%20IPELC_files/ayoreo_J--1.webp" alt="" width="92" height="92" loading="eager" decoding="async"></span><span>Ayoreo</span></li>
+                                            <li><span class="disco"><img src="Verificador%20de%20Certificados%20%C2%B7%20IPELC_files/baure_J--1.webp" alt="" width="92" height="92" loading="eager" decoding="async"></span><span>Baure</span></li>
+                                            <li><span class="disco"><img src="Verificador%20de%20Certificados%20%C2%B7%20IPELC_files/bia-yuqui_J--1.webp" alt="" width="92" height="92" loading="eager" decoding="async"></span><span>Bia Yuqui</span></li>
+                                            <li><span class="disco"><img src="Verificador%20de%20Certificados%20%C2%B7%20IPELC_files/canichana_J--1.webp" alt="" width="92" height="92" loading="eager" decoding="async"></span><span>Canichana</span></li>
+                                            <li><span class="disco"><img src="Verificador%20de%20Certificados%20%C2%B7%20IPELC_files/cayubaba_J--1.webp" alt="" width="92" height="92" loading="eager" decoding="async"></span><span>Cayubaba</span></li>
+                                            <li><span class="disco"><img src="Verificador%20de%20Certificados%20%C2%B7%20IPELC_files/chacobo_J--1.webp" alt="" width="92" height="92" loading="eager" decoding="async"></span><span>Chacobo</span></li>
+                                            <li><span class="disco"><img src="Verificador%20de%20Certificados%20%C2%B7%20IPELC_files/monkox_J--1.webp" alt="" width="92" height="92" loading="eager" decoding="async"></span><span>Chiquitano</span></li>
+                                            <li><span class="disco"><img src="Verificador%20de%20Certificados%20%C2%B7%20IPELC_files/ese-ejja_J--1.webp" alt="" width="92" height="92" loading="eager" decoding="async"></span><span>Ese Ejja</span></li>
+                                            <li><span class="disco"><img src="Verificador%20de%20Certificados%20%C2%B7%20IPELC_files/guarani_J--1.webp" alt="" width="92" height="92" loading="eager" decoding="async"></span><span>Guaraní</span></li>
+                                            <li><span class="disco"><img src="Verificador%20de%20Certificados%20%C2%B7%20IPELC_files/gwarayu_J--1.webp" alt="" width="92" height="92" loading="eager" decoding="async"></span><span>Gwarayu</span></li>
+                                            <li><span class="disco"><img src="Verificador%20de%20Certificados%20%C2%B7%20IPELC_files/itonama_J--1.webp" alt="" width="92" height="92" loading="eager" decoding="async"></span><span>Itonama</span></li>
+                                            <li><span class="disco"><img src="Verificador%20de%20Certificados%20%C2%B7%20IPELC_files/joaquiniano_J--1.webp" alt="" width="92" height="92" loading="eager" decoding="async"></span><span>Joaquiniano</span></li>
+                                            <li><span class="disco"><img src="Verificador%20de%20Certificados%20%C2%B7%20IPELC_files/kabineno_J--1.webp" alt="" width="92" height="92" loading="eager" decoding="async"></span><span>Kabineña</span></li>
+                                            <li><span class="disco"><img src="Verificador%20de%20Certificados%20%C2%B7%20IPELC_files/kallawaya_J--1.webp" alt="" width="92" height="92" loading="eager" decoding="async"></span><span>Kallawaya</span></li>
+                                            <li><span class="disco"><img src="Verificador%20de%20Certificados%20%C2%B7%20IPELC_files/leco_J--1.webp" alt="" width="92" height="92" loading="eager" decoding="async"></span><span>Leco</span></li>
+                    <!--[if ENDBLOCK]><![endif]-->                </ul>
+            <!--[if ENDBLOCK]><![endif]-->        </div>
+            <div class="cinta vuelta">
+            <!--[if BLOCK]><![endif]-->                <ul>
+                    <!--[if BLOCK]><![endif]-->                        <li><span class="disco"><img src="Verificador%20de%20Certificados%20%C2%B7%20IPELC_files/machineri_J--1.webp" alt="" width="92" height="92" loading="eager" decoding="async"></span><span>Machineri</span></li>
+                                            <li><span class="disco"><img src="Verificador%20de%20Certificados%20%C2%B7%20IPELC_files/maropa_J--1.webp" alt="" width="92" height="92" loading="eager" decoding="async"></span><span>Maropa</span></li>
+                                            <li><span class="disco"><img src="Verificador%20de%20Certificados%20%C2%B7%20IPELC_files/mojeno-ignaciano_J--1.webp" alt="" width="92" height="92" loading="eager" decoding="async"></span><span>Mojeño Ignaciano</span></li>
+                                            <li><span class="disco"><img src="Verificador%20de%20Certificados%20%C2%B7%20IPELC_files/mojeno-trinitario_J--1.webp" alt="" width="92" height="92" loading="eager" decoding="async"></span><span>Mojeño Trinitario</span></li>
+                                            <li><span class="disco"><img src="Verificador%20de%20Certificados%20%C2%B7%20IPELC_files/more_J--1.webp" alt="" width="92" height="92" loading="eager" decoding="async"></span><span>Moré</span></li>
+                                            <li><span class="disco"><img src="Verificador%20de%20Certificados%20%C2%B7%20IPELC_files/moseten_J--1.webp" alt="" width="92" height="92" loading="eager" decoding="async"></span><span>Mosetén</span></li>
+                                            <li><span class="disco"><img src="Verificador%20de%20Certificados%20%C2%B7%20IPELC_files/movima_J--1.webp" alt="" width="92" height="92" loading="eager" decoding="async"></span><span>Movima</span></li>
+                                            <li><span class="disco"><img src="Verificador%20de%20Certificados%20%C2%B7%20IPELC_files/pacahuara_J--1.webp" alt="" width="92" height="92" loading="eager" decoding="async"></span><span>Pacahuara</span></li>
+                                            <li><span class="disco"><img src="Verificador%20de%20Certificados%20%C2%B7%20IPELC_files/quechua_J--1.webp" alt="" width="92" height="92" loading="eager" decoding="async"></span><span>Quechua</span></li>
+                                            <li><span class="disco"><img src="Verificador%20de%20Certificados%20%C2%B7%20IPELC_files/siriono_J--1.webp" alt="" width="92" height="92" loading="eager" decoding="async"></span><span>Siriono</span></li>
+                                            <li><span class="disco"><img src="Verificador%20de%20Certificados%20%C2%B7%20IPELC_files/tacana_J--1.webp" alt="" width="92" height="92" loading="eager" decoding="async"></span><span>Tacana</span></li>
+                                            <li><span class="disco"><img src="Verificador%20de%20Certificados%20%C2%B7%20IPELC_files/tapiete_J--1.webp" alt="" width="92" height="92" loading="eager" decoding="async"></span><span>Tapiete</span></li>
+                                            <li><span class="disco"><img src="Verificador%20de%20Certificados%20%C2%B7%20IPELC_files/tsimane_J--1.webp" alt="" width="92" height="92" loading="eager" decoding="async"></span><span>Tsimane</span></li>
+                                            <li><span class="disco"><img src="Verificador%20de%20Certificados%20%C2%B7%20IPELC_files/uru_J--1.webp" alt="" width="92" height="92" loading="eager" decoding="async"></span><span>Uru</span></li>
+                                            <li><span class="disco"><img src="Verificador%20de%20Certificados%20%C2%B7%20IPELC_files/weenhayek_J--1.webp" alt="" width="92" height="92" loading="eager" decoding="async"></span><span>Weenhayek</span></li>
+                                            <li><span class="disco"><img src="Verificador%20de%20Certificados%20%C2%B7%20IPELC_files/yaminawa_J--1.webp" alt="" width="92" height="92" loading="eager" decoding="async"></span><span>Yaminawa</span></li>
+                                            <li><span class="disco"><img src="Verificador%20de%20Certificados%20%C2%B7%20IPELC_files/yurakare_J--1.webp" alt="" width="92" height="92" loading="eager" decoding="async"></span><span>Yurakaré</span></li>
+                    <!--[if ENDBLOCK]><![endif]-->                </ul>
+                            <ul aria-hidden="true">
+                    <!--[if BLOCK]><![endif]-->                        <li><span class="disco"><img src="Verificador%20de%20Certificados%20%C2%B7%20IPELC_files/machineri_J--1.webp" alt="" width="92" height="92" loading="eager" decoding="async"></span><span>Machineri</span></li>
+                                            <li><span class="disco"><img src="Verificador%20de%20Certificados%20%C2%B7%20IPELC_files/maropa_J--1.webp" alt="" width="92" height="92" loading="eager" decoding="async"></span><span>Maropa</span></li>
+                                            <li><span class="disco"><img src="Verificador%20de%20Certificados%20%C2%B7%20IPELC_files/mojeno-ignaciano_J--1.webp" alt="" width="92" height="92" loading="eager" decoding="async"></span><span>Mojeño Ignaciano</span></li>
+                                            <li><span class="disco"><img src="Verificador%20de%20Certificados%20%C2%B7%20IPELC_files/mojeno-trinitario_J--1.webp" alt="" width="92" height="92" loading="eager" decoding="async"></span><span>Mojeño Trinitario</span></li>
+                                            <li><span class="disco"><img src="Verificador%20de%20Certificados%20%C2%B7%20IPELC_files/more_J--1.webp" alt="" width="92" height="92" loading="eager" decoding="async"></span><span>Moré</span></li>
+                                            <li><span class="disco"><img src="Verificador%20de%20Certificados%20%C2%B7%20IPELC_files/moseten_J--1.webp" alt="" width="92" height="92" loading="eager" decoding="async"></span><span>Mosetén</span></li>
+                                            <li><span class="disco"><img src="Verificador%20de%20Certificados%20%C2%B7%20IPELC_files/movima_J--1.webp" alt="" width="92" height="92" loading="eager" decoding="async"></span><span>Movima</span></li>
+                                            <li><span class="disco"><img src="Verificador%20de%20Certificados%20%C2%B7%20IPELC_files/pacahuara_J--1.webp" alt="" width="92" height="92" loading="eager" decoding="async"></span><span>Pacahuara</span></li>
+                                            <li><span class="disco"><img src="Verificador%20de%20Certificados%20%C2%B7%20IPELC_files/quechua_J--1.webp" alt="" width="92" height="92" loading="eager" decoding="async"></span><span>Quechua</span></li>
+                                            <li><span class="disco"><img src="Verificador%20de%20Certificados%20%C2%B7%20IPELC_files/siriono_J--1.webp" alt="" width="92" height="92" loading="eager" decoding="async"></span><span>Siriono</span></li>
+                                            <li><span class="disco"><img src="Verificador%20de%20Certificados%20%C2%B7%20IPELC_files/tacana_J--1.webp" alt="" width="92" height="92" loading="eager" decoding="async"></span><span>Tacana</span></li>
+                                            <li><span class="disco"><img src="Verificador%20de%20Certificados%20%C2%B7%20IPELC_files/tapiete_J--1.webp" alt="" width="92" height="92" loading="eager" decoding="async"></span><span>Tapiete</span></li>
+                                            <li><span class="disco"><img src="Verificador%20de%20Certificados%20%C2%B7%20IPELC_files/tsimane_J--1.webp" alt="" width="92" height="92" loading="eager" decoding="async"></span><span>Tsimane</span></li>
+                                            <li><span class="disco"><img src="Verificador%20de%20Certificados%20%C2%B7%20IPELC_files/uru_J--1.webp" alt="" width="92" height="92" loading="eager" decoding="async"></span><span>Uru</span></li>
+                                            <li><span class="disco"><img src="Verificador%20de%20Certificados%20%C2%B7%20IPELC_files/weenhayek_J--1.webp" alt="" width="92" height="92" loading="eager" decoding="async"></span><span>Weenhayek</span></li>
+                                            <li><span class="disco"><img src="Verificador%20de%20Certificados%20%C2%B7%20IPELC_files/yaminawa_J--1.webp" alt="" width="92" height="92" loading="eager" decoding="async"></span><span>Yaminawa</span></li>
+                                            <li><span class="disco"><img src="Verificador%20de%20Certificados%20%C2%B7%20IPELC_files/yurakare_J--1.webp" alt="" width="92" height="92" loading="eager" decoding="async"></span><span>Yurakaré</span></li>
+                    <!--[if ENDBLOCK]><![endif]-->                </ul>
+            <!--[if ENDBLOCK]><![endif]-->        </div>
+    <!--[if ENDBLOCK]><![endif]--></div>
+    </section>
+
+    <div wire:snapshot="{&quot;data&quot;:{&quot;showModal&quot;:false,&quot;codigo&quot;:&quot;&quot;,&quot;reason&quot;:&quot;&quot;,&quot;contact_info&quot;:&quot;&quot;,&quot;evidence&quot;:null},&quot;memo&quot;:{&quot;id&quot;:&quot;PL3vIOyihnoRKcpeZTLd&quot;,&quot;name&quot;:&quot;report-certificate&quot;,&quot;path&quot;:&quot;\/&quot;,&quot;method&quot;:&quot;GET&quot;,&quot;release&quot;:&quot;a-a-a&quot;,&quot;children&quot;:[],&quot;scripts&quot;:[],&quot;assets&quot;:[],&quot;errors&quot;:[],&quot;locale&quot;:&quot;en&quot;},&quot;checksum&quot;:&quot;89758268c307d0c6f52f9bc5b3cd4b72c276472a1380485c5997b1e56239efac&quot;}" wire:effects="{&quot;listeners&quot;:[&quot;openReportModal&quot;]}" wire:id="PL3vIOyihnoRKcpeZTLd">
+    <!--[if BLOCK]><![endif]--><!--[if ENDBLOCK]><![endif]--></div>
+
+    <script>
+        document.addEventListener('livewire:initialized', () => {
+            Livewire.on('report-submitted', () => {
+                window.dispatchEvent(new CustomEvent('show-toast', {
+                    detail: { message: 'Reporte enviado. El IPELC lo revisará.' }
+                }));
+            });
+        });
+    </script>
+</div>
+    </main>
+
+    <footer class="pie">
+        <div class="tejido" aria-hidden="true"></div>
+        <div class="envoltura">
+            <div class="izq">
+                <img src="Verificador%20de%20Certificados%20%C2%B7%20IPELC_files/logo_ipelc_J--1.png" alt="">
+                <div>
+                    <strong>Instituto Plurinacional de Estudio de Lenguas y Culturas</strong>
+                    <span>Oficina central: B/ Hamacas, Plan 12, calle 1, N.° 4130 · Santa Cruz</span>
+                </div>
+            </div>
+            <span>verifica.ipelc.gob.bo</span>
+        </div>
+        <div class="tricolor" aria-hidden="true"></div>
+    </footer>
+
+    <div x-data="{ ver: false, texto: '' }" x-on:show-toast.window="ver = true; texto = $event.detail.message; setTimeout(() =&gt; ver = false, 5000)" x-show="ver" x-transition="" style="display:none" class="aviso-flotante" role="status">
+        <span x-text="texto"></span>
+    </div>
+    <script>
+        // USI 22/12/2026: el certificado se inclina con el cursor (solo con raton y si la persona no pidio menos movimiento)
+        if (matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)').matches) {
+            let marco = 0;
+            document.addEventListener('pointermove', (e) => {
+                if (marco) return;
+                marco = requestAnimationFrame(() => {
+                    marco = 0;
+                    const c = document.querySelector('[data-inclina]');
+                    if (!c || scrollY > innerHeight) return;
+                    c.style.setProperty('--ry', ((e.clientX / innerWidth - .5) * 14).toFixed(2) + 'deg');
+                    c.style.setProperty('--rx', ((.5 - e.clientY / innerHeight) * 10).toFixed(2) + 'deg');
+                });
+            }, { passive: true });
+        }
+    </script>
+    <script>
+        // USI 21/12/2026: avisos en espanol cuando el servidor frena por exceso de consultas (429) o la pagina caduco (419)
+        document.addEventListener('livewire:init', () => {
+            Livewire.hook('request', ({ fail }) => {
+                fail(({ status, preventDefault }) => {
+                    if (status === 429) {
+                        preventDefault();
+                        document.body.classList.remove('consultando');
+                        window.dispatchEvent(new CustomEvent('show-toast', { detail: { message: 'Hizo muchas consultas seguidas. Espere unos minutos e intente de nuevo.' } }));
+                    } else if (status === 419) {
+                        preventDefault();
+                        location.reload();
+                    }
+                });
+            });
+        });
+    </script>
+<!-- livewire.min deshabilitado para demostración local sin conexión -->
+
+
+
+
+<script>
+(function () {
+  var registros = {
+    "2674225437946": {
+      titular: "PAUL FUNES PANTOJA",
+      ci: "C.I. 5542344",
+      idioma: "QUECHUA - TOMÁS KATARI-KURUSA LLAWI",
+      nivel: "Intermedio",
+      emision: "09-01-2026",
+      codigoFmt: "2674 2254 3794 6"
+    },
+    "55423441983": {
+      titular: "DEMOSTRACIÓN LOCAL",
+      ci: "C.I. 5542344",
+      idioma: "QUECHUA",
+      nivel: "Básico",
+      emision: "09-01-2026",
+      codigoFmt: "5542 3441 983"
+    }
+  };
+  var params = new URLSearchParams(window.location.search);
+  var raw = (params.get('code') || '').replace(/\D/g, '').trim();
+  if (!raw) return;
+  var dato = registros[raw] || {
+    titular: "REGISTRO SIMULADO",
+    ci: "C.I. —",
+    idioma: "Idioma de prueba",
+    nivel: "—",
+    emision: "—",
+    codigoFmt: raw.replace(/(\d{4})(?=\d)/g, '$1 ')
+  };
+  var elN = document.querySelector('.titular .n');
+  var elCi = document.querySelector('.titular .ci');
+  var elCod = document.querySelector('.pie-cred .codigo');
+  var datos = document.querySelectorAll('.grilla .dato strong');
+  if (elN) elN.textContent = dato.titular;
+  if (elCi) elCi.textContent = dato.ci;
+  if (elCod) elCod.textContent = dato.codigoFmt;
+  if (datos[1]) datos[1].textContent = dato.idioma;
+  if (datos[2]) datos[2].textContent = dato.nivel;
+  if (datos[3]) datos[3].textContent = dato.emision;
+})();
+</script>
+
+</body></html>
